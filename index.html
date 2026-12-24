@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Набор массы</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f5f5f2;--cd:#fff;--tx:#1b1b1b;--mu:#777;--ac:#e4572e;--bd:#e3e3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--cd:#1c1c1c;--tx:#eee;--mu:#999;--bd:#2d2d2d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;max-width:560px;margin:0 auto;padding:12px 12px 80px}
+h1{font-size:20px;margin:4px 0 10px}.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1}
+button{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 8px;font-size:14px}
+button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:15px;width:70px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mu{color:var(--mu);font-size:13px}
+.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:30px;font-weight:700}.ex{border-top:1px solid var(--bd);padding:10px 0}.ex:first-child{border:0}
+.ex input.s{width:44px}.hint{color:var(--ac);font-size:13px}
+</style></head><body>
+<h1>💪 Набор до 82 кг</h1>
+<div class="tabs" id="tabs"></div><div id="v"></div>
+<script>
+const TG=window.Telegram&&Telegram.WebApp;
+const CS=TG&&TG.initData&&TG.CloudStorage?TG.CloudStorage:null;
+if(TG){TG.ready();TG.expand();
+ const p=TG.themeParams||{},r=document.documentElement.style;
+ if(p.secondary_bg_color)r.setProperty("--bg",p.secondary_bg_color);
+ if(p.bg_color)r.setProperty("--cd",p.bg_color);
+ if(p.text_color)r.setProperty("--tx",p.text_color);
+ if(p.hint_color)r.setProperty("--mu",p.hint_color);}
+/* storage: CloudStorage (4096 символа на ключ, поэтому делим по ключам) либо localStorage */
+const store={
+ get(keys){return new Promise(res=>{
+  if(CS){CS.getItems(keys,(e,o)=>res(e?{}:o||{}))}
+  else{const o={};keys.forEach(k=>{try{o[k]=localStorage.getItem("mt_"+k)||""}catch(e){}});res(o)}})},
+ set(k,v){const s=JSON.stringify(v);
+  if(CS)CS.setItem(k,s);else{try{localStorage.setItem("mt_"+k,s)}catch(e){}}}
+};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const mon=d=>d.slice(0,7);
+const prevMon=()=>{const d=new Date();d.setMonth(d.getMonth()-1,1);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,7)};
+const D=(n,s,lo,hi,w,st)=>({n,s,lo,hi,w,st:st||2.5,r:0});
+const plan=()=>[
+{t:"Грудь+плечи",e:[D("Жим лёжа",4,6,8,70),D("Жим гантелей наклон",3,8,10,24),D("Хаммер",3,10,12,65),D("Бабочка",3,12,15,25),D("Махи в стороны",3,12,15,14,1),D("Задняя дельта",3,12,15,20,1)]},
+{t:"Спина+бицепс",e:[D("Верхний блок",4,8,12,80,5),D("Тяга в наклоне",4,8,10,80),D("Нижний блок",3,10,12,65,5),D("Face pull",3,12,15,20,2.5),D("Штанга на бицепс",3,8,10,52),D("Молотки (гантель)",3,10,12,20)]},
+{t:"Ноги",e:[D("Присед",4,8,10,70),D("Румынская тяга",3,8,10,50),D("Жим ногами",3,10,12,120,10),D("Разгибания",3,12,15,55,5),D("Сгибания",3,12,15,55,5),D("Икры",4,12,15,60,5)]},
+{t:"Грудь+руки",e:[D("Наклонный жим штанги",4,8,10,55),D("Брусья",3,8,12,0),D("Кроссовер",3,12,15,15,2.5),D("Жим гантелей сидя",3,8,10,22),D("Махи на блоке",3,12,15,8,1),D("Трицепс из-за головы",3,10,12,12,1),D("Трицепс на блоке",3,10,12,30)]}];
+let S={tab:0,day:0,goal:150,plan:plan(),wt:{},pr:{}};
+const save=()=>{
+ store.set("cfg",{tab:S.tab,day:S.day,goal:S.goal});
+ store.set("plan",S.plan);
+ const m={};Object.keys(S.wt).filter(k=>mon(k)==mon(today())).forEach(k=>m[k]=S.wt[k]);
+ store.set("wt_"+mon(today()),m);
+ store.set("pr_"+today(),S.pr[today()]||[]);
+};
+async function load(){
+ const t=today(),keys=["cfg","plan","wt_"+mon(t),"wt_"+prevMon(),"pr_"+t];
+ const o=await Promise.race([store.get(keys),new Promise(r=>setTimeout(()=>r({}),4000))]);
+ const j=k=>{try{return o[k]?JSON.parse(o[k]):null}catch(e){return null}};
+ const c=j("cfg");if(c)Object.assign(S,c);
+ const p=j("plan");if(p&&p.length)S.plan=p;
+ Object.assign(S.wt,j("wt_"+prevMon())||{},j("wt_"+mon(t))||{});
+ const pr=j("pr_"+t);if(pr)S.pr[t]=pr;
+ render();
+}
+const $=s=>document.querySelector(s);
+const tabs=["Сегодня","Тренировка","Вес"];
+function render(){
+ $("#tabs").innerHTML=tabs.map((t,i)=>`<button class="${S.tab==i?"on":""}" onclick="S.tab=${i};save();render()">${t}</button>`).join("");
+ $("#v").innerHTML=[vToday,vWork,vWeight][S.tab]();
+}
+const presets=[["Коктейль",40],["Скуп порошка",25],["Молоко 450 мл",15],["Яйцо",6],["Творог 200 г",30],["Мясо 200 г",40],["Домашняя еда (оценка)",30]];
+function vToday(){
+ const d=today(),l=S.pr[d]||[],sum=l.reduce((a,b)=>a+b.g,0),p=Math.min(100,sum/S.goal*100),w=S.wt[d]||"";
+ return `<div class="card"><div class="mu">Вес сегодня, утром натощак</div><div class="row"><input id="w" type="number" step="0.1" value="${w}" placeholder="кг"><button class="pri" onclick="setW()">Записать</button></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><div><span class="big">${sum}</span> <span class="mu">/ ${S.goal} г белка</span></div><div class="mu">цель <input id="g" type="number" value="${S.goal}" style="width:56px" onchange="S.goal=+this.value||150;save();render()"></div></div>
+ <div class="bar"><i style="width:${p}%"></i></div><div class="mu">${sum>=S.goal?"Норма добрана ✅":"Осталось "+(S.goal-sum)+" г"}</div>
+ <div class="row" style="margin-top:8px">${presets.map((x,i)=>`<button onclick="add(${i})">+${x[1]} ${x[0]}</button>`).join("")}</div>
+ <div class="row" style="margin-top:8px"><input id="cg" type="number" placeholder="г"><button onclick="addC()">+ своё</button></div></div>
+ <div class="card"><div class="mu">Сегодня съедено</div>${l.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${x.n} — ${x.g} г</span><button onclick="del(${i})">✕</button></div>`).join("")||'<div class="mu">Пока пусто</div>'}</div>`;
+}
+function setW(){const v=parseFloat($("#w").value);if(v){S.wt[today()]=v;save();render()}}
+function add(i){(S.pr[today()]=S.pr[today()]||[]).push({n:presets[i][0],g:presets[i][1]});save();render()}
+function addC(){const g=+$("#cg").value;if(g){(S.pr[today()]=S.pr[today()]||[]).push({n:"Своё",g});save();render()}}
+function del(i){S.pr[today()].splice(i,1);save();render()}
+function vWork(){
+ const day=S.plan[S.day];
+ return `<div class="tabs">${S.plan.map((x,i)=>`<button class="${S.day==i?"on":""}" onclick="S.day=${i};save();render()">${i+1}</button>`).join("")}</div>
+ <div class="card"><b>${day.t}</b><div class="mu">Все подходы дошли до верха диапазона — вес +. Базу делай с запасом 1–2 повтора.</div>
+ ${day.e.map((x,i)=>`<div class="ex"><b>${x.n}</b>
+ <div class="row mu">подходов <input class="s" type="number" value="${x.s}" onchange="ed(${i},'s',this.value)"> повт. <input class="s" type="number" value="${x.lo}" onchange="ed(${i},'lo',this.value)">–<input class="s" type="number" value="${x.hi}" onchange="ed(${i},'hi',this.value)"></div>
+ <div class="row" style="margin-top:6px"><input type="number" step="0.5" value="${x.w}" onchange="ed(${i},'w',this.value)"> кг
+ <span class="mu">худший подход:</span><input class="s" type="number" value="${x.r||""}" onchange="ed(${i},'r',this.value)">
+ <button onclick="up(${i})">+${x.st}</button></div>
+ ${x.r>=x.hi?`<div class="hint">Верх диапазона взят: поднимай вес на ${x.st} кг</div>`:x.r&&x.r<x.lo?`<div class="hint">Ниже диапазона: оставь или чуть сбрось вес</div>`:""}</div>`).join("")}</div>`;
+}
+function ed(i,k,v){S.plan[S.day].e[i][k]=parseFloat(v)||0;save();render()}
+function up(i){const x=S.plan[S.day].e[i];x.w=Math.round((x.w+x.st)*10)/10;x.r=0;save();render()}
+function vWeight(){
+ const k=Object.keys(S.wt).sort().slice(-30);
+ if(k.length<2)return `<div class="card">Запиши вес хотя бы два дня, и здесь появится график.</div>`;
+ const v=k.map(x=>S.wt[x]),mn=Math.min(...v)-.5,mx=Math.max(...v)+.5,W=320,H=140;
+ const pt=(a,i)=>`${i*W/(k.length-1)},${H-(a-mn)/(mx-mn)*H}`;
+ const av=v.map((_,i)=>{const s=v.slice(Math.max(0,i-6),i+1);return s.reduce((a,b)=>a+b)/s.length});
+ const wk=k.length>=8?(av[av.length-1]-av[av.length-8]).toFixed(2):null;
+ return `<div class="card"><svg viewBox="-4 -4 ${W+8} ${H+8}" style="width:100%"><polyline fill="none" stroke="var(--mu)" stroke-width="1.5" points="${v.map(pt).join(" ")}"/><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${av.map(pt).join(" ")}"/></svg>
+ <div class="mu">Серая — каждый день, оранжевая — среднее за 7 дней</div><div style="margin-top:6px">Сейчас: <b>${av[av.length-1].toFixed(1)} кг</b>${wk!==null?` · за неделю: <b>${wk>0?"+":""}${wk} кг</b> (цель +0.2–0.3)`:""}</div></div>
+ <div class="card mu">${k.slice().reverse().map(x=>`${x}: ${S.wt[x]} кг`).join("<br>")}</div>`;
+}
+render();load();
+</script></body></html>
