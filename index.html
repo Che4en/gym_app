@@ -1,111 +1,207 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Набор массы</title>
+<html lang="ru"><head><meta charset="utf-8"><title>АТЛАС // ТРЕКИНГ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f5f2;--cd:#fff;--tx:#1b1b1b;--mu:#777;--ac:#e4572e;--bd:#e3e3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--cd:#1c1c1c;--tx:#eee;--mu:#999;--bd:#2d2d2d}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;max-width:560px;margin:0 auto;padding:12px 12px 80px}
-h1{font-size:20px;margin:4px 0 10px}.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1}
-button{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 8px;font-size:14px}
-button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
-input{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:15px;width:70px}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mu{color:var(--mu);font-size:13px}
-.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
-.big{font-size:30px;font-weight:700}.ex{border-top:1px solid var(--bd);padding:10px 0}.ex:first-child{border:0}
-.ex input.s{width:44px}.hint{color:var(--ac);font-size:13px}
+:root{--bg:#050505;--sf:#0C0C0C;--bd:#1E1E1E;--li:#CCFF00;--tx:#F5F5F5;--mu:#7A7A7A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif;max-width:600px;margin:0 auto;padding:14px 14px 96px;background-image:linear-gradient(90deg,#ffffff05 1px,transparent 1px),linear-gradient(#ffffff05 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+h1{font:700 24px/1.15 Unbounded,Inter,sans-serif;margin:6px 0 14px}h3{font:500 15px Unbounded,Inter,sans-serif;margin:0 0 4px}
+.m,.lbl,button,input,select{font-family:"JetBrains Mono",monospace}
+.lbl{font-size:10px;letter-spacing:.16em;color:var(--mu);text-transform:uppercase}.li{color:var(--li)}.mu{color:var(--mu);font-size:12px}
+.gp{background:#ffffff06;border:1px solid #ffffff14;border-radius:16px;padding:16px;margin-bottom:12px;backdrop-filter:blur(14px)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--bd)}
+button{background:#ffffff08;color:var(--tx);border:1px solid #ffffff1f;border-radius:10px;padding:10px 12px;font-size:11px;letter-spacing:.05em}
+button.p{background:var(--li);color:#050505;border-color:var(--li);font-weight:700}button.x{color:var(--mu);padding:6px 9px}
+input,select{background:#000a;color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:9px;font-size:13px;width:100%}
+input:focus,select:focus{outline:0;border-color:var(--li)}
+.g{display:grid;gap:8px}.c2{grid-template-columns:1fr 1fr}.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sb{justify-content:space-between}
+.big{font:700 26px "JetBrains Mono"}.bar{height:6px;background:#ffffff10;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--li)}
+.sr{display:grid;grid-template-columns:22px 1fr 64px 52px 34px 26px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff0a}
+.sr input{text-align:center;padding:8px 2px}.sr input[type=checkbox]{width:26px;height:26px;accent-color:#CCFF00}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#070707f2;border-top:1px solid var(--bd);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(14px);z-index:9}
+nav button{border:0;background:0;color:var(--mu);display:flex;flex-direction:column;gap:3px;align-items:center;font-size:10px}nav button.on{color:var(--li)}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#0C0C0C;border:1px solid #CCFF0066;color:var(--li);padding:10px 14px;border-radius:12px;font-size:12px;z-index:20;display:none}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px 3px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mu);font-weight:400;font-size:10px}
 </style></head><body>
-<h1>💪 Набор до 82 кг</h1>
-<div class="tabs" id="tabs"></div><div id="v"></div>
+<div id="v"></div><div id="tt"></div>
+<nav id="nv"></nav>
 <script>
 const TG=window.Telegram&&Telegram.WebApp;
+if(TG){try{TG.ready();TG.expand();TG.setHeaderColor("#050505");TG.setBackgroundColor("#050505")}catch(e){}}
 const CS=TG&&TG.initData&&TG.CloudStorage?TG.CloudStorage:null;
-if(TG){TG.ready();TG.expand();
- const p=TG.themeParams||{},r=document.documentElement.style;
- if(p.secondary_bg_color)r.setProperty("--bg",p.secondary_bg_color);
- if(p.bg_color)r.setProperty("--cd",p.bg_color);
- if(p.text_color)r.setProperty("--tx",p.text_color);
- if(p.hint_color)r.setProperty("--mu",p.hint_color);}
-/* storage: CloudStorage (4096 символа на ключ, поэтому делим по ключам) либо localStorage */
-const store={
- get(keys){return new Promise(res=>{
-  if(CS){CS.getItems(keys,(e,o)=>res(e?{}:o||{}))}
-  else{const o={};keys.forEach(k=>{try{o[k]=localStorage.getItem("mt_"+k)||""}catch(e){}});res(o)}})},
- set(k,v){const s=JSON.stringify(v);
-  if(CS)CS.setItem(k,s);else{try{localStorage.setItem("mt_"+k,s)}catch(e){}}}
+const ls={s:(k,v)=>{try{localStorage.setItem("at_"+k,v)}catch(e){}},d:k=>{try{localStorage.removeItem("at_"+k)}catch(e){}}};
+const kv={
+ set(k,v){const s=JSON.stringify(v);CS?CS.setItem(k,s):ls.s(k,s)},
+ del(k){CS?CS.removeItem(k):ls.d(k)},
+ all(){return new Promise(res=>{
+  if(!CS){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("at_"))o[k.slice(3)]=localStorage.getItem(k)}}catch(e){}return res(o)}
+  CS.getKeys((e,ks)=>{if(e||!ks||!ks.length)return res({});const o={},ch=[];let n=0;for(let i=0;i<ks.length;i+=40)ch.push(ks.slice(i,i+40));
+   ch.forEach(c=>CS.getItems(c,(e2,v)=>{if(!e2)Object.assign(o,v);if(++n==ch.length)res(o)}))})})}
 };
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const mon=d=>d.slice(0,7);
-const prevMon=()=>{const d=new Date();d.setMonth(d.getMonth()-1,1);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,7)};
-const D=(n,s,lo,hi,w,st)=>({n,s,lo,hi,w,st:st||2.5,r:0});
-const plan=()=>[
-{t:"Грудь+плечи",e:[D("Жим лёжа",4,6,8,70),D("Жим гантелей наклон",3,8,10,24),D("Хаммер",3,10,12,65),D("Бабочка",3,12,15,25),D("Махи в стороны",3,12,15,14,1),D("Задняя дельта",3,12,15,20,1)]},
-{t:"Спина+бицепс",e:[D("Верхний блок",4,8,12,80,5),D("Тяга в наклоне",4,8,10,80),D("Нижний блок",3,10,12,65,5),D("Face pull",3,12,15,20,2.5),D("Штанга на бицепс",3,8,10,52),D("Молотки (гантель)",3,10,12,20)]},
-{t:"Ноги",e:[D("Присед",4,8,10,70),D("Румынская тяга",3,8,10,50),D("Жим ногами",3,10,12,120,10),D("Разгибания",3,12,15,55,5),D("Сгибания",3,12,15,55,5),D("Икры",4,12,15,60,5)]},
-{t:"Грудь+руки",e:[D("Наклонный жим штанги",4,8,10,55),D("Брусья",3,8,12,0),D("Кроссовер",3,12,15,15,2.5),D("Жим гантелей сидя",3,8,10,22),D("Махи на блоке",3,12,15,8,1),D("Трицепс из-за головы",3,10,12,12,1),D("Трицепс на блоке",3,10,12,30)]}];
-let S={tab:0,day:0,goal:150,plan:plan(),wt:{},pr:{}};
-const save=()=>{
- store.set("cfg",{tab:S.tab,day:S.day,goal:S.goal});
- store.set("plan",S.plan);
- const m={};Object.keys(S.wt).filter(k=>mon(k)==mon(today())).forEach(k=>m[k]=S.wt[k]);
- store.set("wt_"+mon(today()),m);
- store.set("pr_"+today(),S.pr[today()]||[]);
-};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const td=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const f1=n=>String(Math.round(n*10)/10),fd=d=>d.split("-").reverse().join(".").slice(0,5);
+const EXS=[["bench","Жим лёжа","Грудь","Штанга",70,8],["incl_db","Жим гантелей наклон","Грудь","Гантели",24,10],["hammer","Хаммер","Грудь","Тренажёр",65,10],["fly","Бабочка","Грудь","Тренажёр",25,12],["lat","Махи в стороны","Плечи","Гантели",14,12],["rear","Задняя дельта","Плечи","Тренажёр",20,12],["vpull","Верхний блок","Спина","Блок",80,10],["brow","Тяга в наклоне","Спина","Штанга",80,8],["lrow","Нижний блок","Спина","Блок",65,10],["fpull","Face pull","Плечи","Блок",20,12],["bbcurl","Штанга на бицепс","Руки","Штанга",52,10],["hamm","Молотки","Руки","Гантели",20,10],["squat","Присед","Ноги","Штанга",70,8],["rdl","Румынская тяга","Ноги","Штанга",50,8],["lpress","Жим ногами","Ноги","Тренажёр",120,10],["lext","Разгибания","Ноги","Тренажёр",55,12],["lcurl","Сгибания","Ноги","Тренажёр",55,12],["calf","Икры","Ноги","Тренажёр",60,12],["incb","Наклонный жим штанги","Грудь","Штанга",55,8],["dips","Брусья","Грудь","Свой вес",0,8],["cross","Кроссовер","Грудь","Блок",15,12],["ohp","Жим гантелей сидя","Плечи","Гантели",22,8],["cabl","Махи на блоке","Плечи","Блок",8,12],["trioh","Трицепс из-за головы","Руки","Гантели",12,10],["tripd","Трицепс на блоке","Руки","Блок",30,10]];
+const seed=()=>({ex:EXS.map(x=>x.slice()),pg:[{id:"p1",name:"Мой сплит 4 дня",days:[
+ {n:"Грудь + плечи",e:[["bench",4],["incl_db",3],["hammer",3],["fly",3],["lat",3],["rear",3]]},
+ {n:"Спина + бицепс",e:[["vpull",4],["brow",4],["lrow",3],["fpull",3],["bbcurl",3],["hamm",3]]},
+ {n:"Ноги",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",4]]},
+ {n:"Грудь + руки",e:[["incb",4],["dips",3],["cross",3],["ohp",3],["cabl",3],["trioh",3],["tripd",3]]}]}],
+ act:"p1",ad:0,goals:{start:72,target:82,date:"2027-06-01",prot:150,kcal:3100},bw:{},pr:{},wk:[]});
+let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0;
+const saveCfg=()=>kv.set("cfg",{act:S.act,ad:S.ad,goals:S.goals}),saveEx=()=>kv.set("ex",S.ex),savePg=p=>kv.set("pg_"+p.id,p),saveW=w=>kv.set("w_"+w.id,w),savePr=d=>kv.set("pr_"+d,S.pr[d]||[]),saveAw=()=>AW?kv.set("aw",AW):kv.del("aw");
+const saveBw=d=>{const m=d.slice(0,7),o={};Object.keys(S.bw).filter(k=>k.startsWith(m)).forEach(k=>o[k]=S.bw[k]);kv.set("bw_"+m,o)};
+function saveAll(){saveCfg();saveEx();S.pg.forEach(savePg);S.wk.forEach(saveW);[...new Set(Object.keys(S.bw).map(d=>d.slice(0,7)))].forEach(m=>saveBw(m+"-01"));Object.keys(S.pr).forEach(savePr);saveAw()}
 async function load(){
- const t=today(),keys=["cfg","plan","wt_"+mon(t),"wt_"+prevMon(),"pr_"+t];
- const o=await Promise.race([store.get(keys),new Promise(r=>setTimeout(()=>r({}),4000))]);
- const j=k=>{try{return o[k]?JSON.parse(o[k]):null}catch(e){return null}};
- const c=j("cfg");if(c)Object.assign(S,c);
- const p=j("plan");if(p&&p.length)S.plan=p;
- Object.assign(S.wt,j("wt_"+prevMon())||{},j("wt_"+mon(t))||{});
- const pr=j("pr_"+t);if(pr)S.pr[t]=pr;
- render();
-}
-const $=s=>document.querySelector(s);
-const tabs=["Сегодня","Тренировка","Вес"];
-function render(){
- $("#tabs").innerHTML=tabs.map((t,i)=>`<button class="${S.tab==i?"on":""}" onclick="S.tab=${i};save();render()">${t}</button>`).join("");
- $("#v").innerHTML=[vToday,vWork,vWeight][S.tab]();
-}
-const presets=[["Коктейль",40],["Скуп порошка",25],["Молоко 450 мл",15],["Яйцо",6],["Творог 200 г",30],["Мясо 200 г",40],["Домашняя еда (оценка)",30]];
-function vToday(){
- const d=today(),l=S.pr[d]||[],sum=l.reduce((a,b)=>a+b.g,0),p=Math.min(100,sum/S.goal*100),w=S.wt[d]||"";
- return `<div class="card"><div class="mu">Вес сегодня, утром натощак</div><div class="row"><input id="w" type="number" step="0.1" value="${w}" placeholder="кг"><button class="pri" onclick="setW()">Записать</button></div></div>
- <div class="card"><div class="row" style="justify-content:space-between"><div><span class="big">${sum}</span> <span class="mu">/ ${S.goal} г белка</span></div><div class="mu">цель <input id="g" type="number" value="${S.goal}" style="width:56px" onchange="S.goal=+this.value||150;save();render()"></div></div>
- <div class="bar"><i style="width:${p}%"></i></div><div class="mu">${sum>=S.goal?"Норма добрана ✅":"Осталось "+(S.goal-sum)+" г"}</div>
- <div class="row" style="margin-top:8px">${presets.map((x,i)=>`<button onclick="add(${i})">+${x[1]} ${x[0]}</button>`).join("")}</div>
- <div class="row" style="margin-top:8px"><input id="cg" type="number" placeholder="г"><button onclick="addC()">+ своё</button></div></div>
- <div class="card"><div class="mu">Сегодня съедено</div>${l.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${x.n} — ${x.g} г</span><button onclick="del(${i})">✕</button></div>`).join("")||'<div class="mu">Пока пусто</div>'}</div>`;
-}
-function setW(){const v=parseFloat($("#w").value);if(v){S.wt[today()]=v;save();render()}}
-function add(i){(S.pr[today()]=S.pr[today()]||[]).push({n:presets[i][0],g:presets[i][1]});save();render()}
-function addC(){const g=+$("#cg").value;if(g){(S.pr[today()]=S.pr[today()]||[]).push({n:"Своё",g});save();render()}}
-function del(i){S.pr[today()].splice(i,1);save();render()}
+ const o=await Promise.race([kv.all(),new Promise(r=>setTimeout(()=>r({}),5000))]),ks=Object.keys(o);
+ const j=k=>{try{return JSON.parse(o[k])}catch(e){return null}};
+ if(!ks.length){saveAll()}else{
+  const c=j("cfg");if(c)Object.assign(S,c);const e=j("ex");if(e)S.ex=e;
+  const pg=ks.filter(k=>k.startsWith("pg_")).map(j).filter(Boolean);if(pg.length)S.pg=pg.sort((a,b)=>a.id>b.id?1:-1);
+  S.bw={};S.pr={};ks.filter(k=>k.startsWith("bw_")).forEach(k=>Object.assign(S.bw,j(k)));
+  ks.filter(k=>k.startsWith("pr_")).forEach(k=>S.pr[k.slice(3)]=j(k)||[]);
+  S.wk=ks.filter(k=>k.startsWith("w_")).map(j).filter(Boolean).sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);
+  AW=j("aw");if(!S.pg.find(p=>p.id==S.act))S.act=S.pg[0].id}
+ rend()}
+const P=()=>S.pg.find(p=>p.id==S.act)||S.pg[0],pgs=id=>S.pg.find(p=>p.id==id),exb=id=>S.ex.find(x=>x[0]==id)||[id,id,"","",0,8];
+const e1=(w,r)=>r<=1?w:w*(1+r/30),ton=w=>w.ex.reduce((a,e)=>a+e.s.reduce((b,s)=>b+s[0]*s[1],0),0);
+const last=id=>{for(let i=S.wk.length-1;i>=0;i--){const e=S.wk[i].ex.find(x=>x.id==id);if(e&&e.s.length)return e.s}return null};
+const bwKeys=()=>Object.keys(S.bw).sort(),curW=()=>{const k=bwKeys();return k.length?S.bw[k[k.length-1]]:S.goals.start};
+function toast(t){const e=$("#tt");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2400)}
+const hd=(n,s,t)=>`<div class="lbl li">[0${n}] ${s}</div><h1>${t}</h1>`;
+const NAV=[["home","01","Главная"],["work","02","Сессия"],["prog","03","Прогресс"],["pgm","04","Программы"],["goal","05","Цели"]];
+const go=r=>{R=r;rend();scrollTo(0,0)};
+function rend(){$("#nv").innerHTML=NAV.map(n=>`<button class="${R==n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
+ $("#v").innerHTML={home:vHome,work:vWork,prog:vProg,pgm:vPgm,goal:vGoal}[R]();if(R=="home")mount3()}
+const PRE=[["Коктейль",40],["Скуп порошка",25],["Молоко 450 мл",15],["Яйцо",6],["Творог 200 г",30],["Мясо 200 г",40],["Домашняя еда",30]];
+function vHome(){
+ const t=td(),pg=P(),day=pg.days[S.ad%pg.days.length],G=S.goals,pr=S.pr[t]||[],ps=pr.reduce((a,b)=>a+b.g,0),cw=curW();
+ const wk7=S.wk.filter(w=>(Date.now()-new Date(w.date))<7*864e5).length,dl=Math.max(0,Math.ceil((new Date(G.date)-Date.now())/864e5));
+ const pc=Math.min(100,Math.max(0,(cw-G.start)/((G.target-G.start)||1)*100)),pp=Math.min(100,ps/G.prot*100);
+ const avg=(a,b)=>{const v=bwKeys().filter(k=>{const d=(Date.now()-new Date(k))/864e5;return d>=a&&d<b}).map(k=>S.bw[k]);return v.length?v.reduce((x,y)=>x+y)/v.length:null};
+ const a1=avg(0,7),a0=avg(7,14),pace=a1&&a0?`${a1-a0>0?"+":""}${f1(a1-a0)} кг/нед (цель +0.2–0.3)`:"нужно 2 недели записей веса";
+ return `<div class="gp r" style="flex-wrap:nowrap;align-items:center"><div style="flex:1;min-width:0"><div class="lbl li">[01] ${t.split("-").reverse().join(".")}</div><h1 style="margin-bottom:8px;font-size:20px">${esc(pg.name)}</h1>
+ <div class="mu">Следующая: <b style="color:#fff">${esc(day.n)}</b> · ${day.e.length} упр.</div>
+ <div class="r" style="margin-top:12px"><button class="p" onclick="startDay(${S.ad%pg.days.length})">${AW?"ПРОДОЛЖИТЬ СЕССИЮ":"НАЧАТЬ СЕССИЮ →"}</button><button onclick="go('prog')">АНАЛИТИКА</button></div></div><div id="d3" style="width:120px;height:120px;flex:none;touch-action:pan-y"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" fill="#161616" stroke="#CCFF00" stroke-width="2"/><circle cx="50" cy="50" r="28" fill="#0e0e0e"/><circle cx="50" cy="50" r="8" fill="none" stroke="#777" stroke-width="3"/></svg></div></div>
+ <div class="g c2" style="margin-bottom:12px">
+ <div class="gp" style="margin:0"><div class="lbl">Вес тела</div><div class="big">${f1(cw)}<span class="li" style="font-size:12px"> кг</span></div><div class="mu">цель ${f1(G.target)}</div></div>
+ <div class="gp" style="margin:0"><div class="lbl">Белок сегодня</div><div class="big">${ps}<span class="li" style="font-size:12px"> г</span></div><div class="mu">из ${G.prot}</div></div>
+ <div class="gp" style="margin:0"><div class="lbl">Сессий / 7 дн</div><div class="big">${wk7}</div><div class="mu">всего ${S.wk.length}</div></div>
+ <div class="gp" style="margin:0"><div class="lbl">До цели</div><div class="big">${dl}<span class="li" style="font-size:12px"> дн</span></div><div class="mu">${fd(G.date)}</div></div></div>
+ <div class="gp"><div class="hd"><span class="lbl">Вес утром натощак</span><span class="mu">${pace}</span></div>
+ <div class="r"><input id="bw" type="number" step="0.1" placeholder="кг" value="${S.bw[t]||""}" style="width:90px"><button class="p" onclick="setBw()">ЗАПИСАТЬ</button></div>
+ <div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><div class="mu">Прогресс к цели ${Math.round(pc)}%</div></div>
+ <div class="gp"><div class="hd"><span class="lbl">Белок</span><span class="m li">${ps} / ${G.prot} г</span></div><div class="bar"><i style="width:${pp}%"></i></div>
+ <div class="mu">${ps>=G.prot?"Норма добрана ✅":"Осталось "+(G.prot-ps)+" г"}</div>
+ <div class="r" style="margin:10px 0">${PRE.map((x,i)=>`<button onclick="addPr(${i})">+${x[1]} ${x[0]}</button>`).join("")}</div>
+ <div class="r"><input id="cg" type="number" placeholder="г" style="width:80px"><button onclick="addPr(-1)">+ СВОЁ</button></div>
+ ${pr.map((x,i)=>`<div class="r sb mu" style="padding:5px 0"><span>${esc(x.n)} — ${x.g} г</span><button class="x" onclick="delPr(${i})">✕</button></div>`).join("")}</div>
+ <div class="gp"><div class="hd"><span class="lbl">Последние сессии</span></div>${S.wk.slice(-4).reverse().map(w=>`<div class="r sb" style="padding:6px 0"><div><b>${esc(w.title)}</b><div class="mu">${fd(w.date)} · ${Math.round(w.dur/60)} мин</div></div><span class="m li">${Math.round(ton(w)).toLocaleString("ru")} кг</span></div>`).join("")||'<div class="mu">Пока нет тренировок</div>'}</div>`}
+function setBw(){const v=parseFloat($("#bw").value);if(!v)return;S.bw[td()]=v;saveBw(td());toast("Вес записан");rend()}
+function addPr(i){const t=td(),g=i<0?+$("#cg").value:PRE[i][1];if(!g)return;(S.pr[t]=S.pr[t]||[]).push({n:i<0?"Своё":PRE[i][0],g});savePr(t);rend()}
+function delPr(i){const t=td();S.pr[t].splice(i,1);savePr(t);rend()}
+function startDay(di){
+ if(AW){go("work");return}const pg=P(),d=pg.days[di];
+ AW={title:d.n,t0:Date.now(),pid:pg.id,di,ex:d.e.map(([id,n])=>{const l=last(id),b=exb(id);return{id,s:Array.from({length:n},(_,k)=>{const p=l&&(l[k]||l[l.length-1]);return{w:p?p[0]:b[4],r:p?p[1]:b[5],d:0}})}})};
+ saveAw();go("work")}
+function startEmpty(){AW={title:"Свободная сессия",t0:Date.now(),pid:null,di:0,ex:[]};saveAw();rend()}
 function vWork(){
- const day=S.plan[S.day];
- return `<div class="tabs">${S.plan.map((x,i)=>`<button class="${S.day==i?"on":""}" onclick="S.day=${i};save();render()">${i+1}</button>`).join("")}</div>
- <div class="card"><b>${day.t}</b><div class="mu">Все подходы дошли до верха диапазона — вес +. Базу делай с запасом 1–2 повтора.</div>
- ${day.e.map((x,i)=>`<div class="ex"><b>${x.n}</b>
- <div class="row mu">подходов <input class="s" type="number" value="${x.s}" onchange="ed(${i},'s',this.value)"> повт. <input class="s" type="number" value="${x.lo}" onchange="ed(${i},'lo',this.value)">–<input class="s" type="number" value="${x.hi}" onchange="ed(${i},'hi',this.value)"></div>
- <div class="row" style="margin-top:6px"><input type="number" step="0.5" value="${x.w}" onchange="ed(${i},'w',this.value)"> кг
- <span class="mu">худший подход:</span><input class="s" type="number" value="${x.r||""}" onchange="ed(${i},'r',this.value)">
- <button onclick="up(${i})">+${x.st}</button></div>
- ${x.r>=x.hi?`<div class="hint">Верх диапазона взят: поднимай вес на ${x.st} кг</div>`:x.r&&x.r<x.lo?`<div class="hint">Ниже диапазона: оставь или чуть сбрось вес</div>`:""}</div>`).join("")}</div>`;
-}
-function ed(i,k,v){S.plan[S.day].e[i][k]=parseFloat(v)||0;save();render()}
-function up(i){const x=S.plan[S.day].e[i];x.w=Math.round((x.w+x.st)*10)/10;x.r=0;save();render()}
-function vWeight(){
- const k=Object.keys(S.wt).sort().slice(-30);
- if(k.length<2)return `<div class="card">Запиши вес хотя бы два дня, и здесь появится график.</div>`;
- const v=k.map(x=>S.wt[x]),mn=Math.min(...v)-.5,mx=Math.max(...v)+.5,W=320,H=140;
- const pt=(a,i)=>`${i*W/(k.length-1)},${H-(a-mn)/(mx-mn)*H}`;
- const av=v.map((_,i)=>{const s=v.slice(Math.max(0,i-6),i+1);return s.reduce((a,b)=>a+b)/s.length});
- const wk=k.length>=8?(av[av.length-1]-av[av.length-8]).toFixed(2):null;
- return `<div class="card"><svg viewBox="-4 -4 ${W+8} ${H+8}" style="width:100%"><polyline fill="none" stroke="var(--mu)" stroke-width="1.5" points="${v.map(pt).join(" ")}"/><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="${av.map(pt).join(" ")}"/></svg>
- <div class="mu">Серая — каждый день, оранжевая — среднее за 7 дней</div><div style="margin-top:6px">Сейчас: <b>${av[av.length-1].toFixed(1)} кг</b>${wk!==null?` · за неделю: <b>${wk>0?"+":""}${wk} кг</b> (цель +0.2–0.3)`:""}</div></div>
- <div class="card mu">${k.slice().reverse().map(x=>`${x}: ${S.wt[x]} кг`).join("<br>")}</div>`;
-}
-render();load();
+ if(!AW){const pg=P();return hd(2,"ЛОГГЕР","Сессия")+`<div class="gp"><div class="lbl" style="margin-bottom:8px">Выбери день программы</div>${pg.days.map((d,i)=>`<button style="width:100%;margin-bottom:6px;text-align:left" class="${i==S.ad?"p":""}" onclick="startDay(${i})">${i+1}. ${esc(d.n)} · ${d.e.length} упр.</button>`).join("")}<button style="width:100%" onclick="startEmpty()">ПУСТАЯ СЕССИЯ</button></div>`}
+ return hd(2,"АКТИВНЫЙ ЛОГГЕР",esc(AW.title))+`<div class="gp r sb"><div><div class="lbl">Время</div><div class="big" id="tm">00:00</div></div><div><div class="lbl">Отдых</div><div class="big li" id="rt">00:00</div></div>
+ <div class="r"><button onclick="rest(60)">60</button><button onclick="rest(90)">90</button><button onclick="rest(120)">120</button></div></div>`+
+ AW.ex.map((e,i)=>{const b=exb(e.id),l=last(e.id);return `<div class="gp"><div class="hd"><div><h3>${esc(b[1])}</h3><span class="lbl li">${b[2]} // ${b[3]}</span></div><button class="x" onclick="rmEx(${i})">УДАЛИТЬ</button></div>
+ ${e.s.map((s,j)=>`<div class="sr"><span class="mu">${j+1}</span><span class="mu">${l&&l[j]?f1(l[j][0])+"×"+l[j][1]:"—"}</span><input type="number" step="0.5" value="${s.w}" onchange="setS(${i},${j},'w',this.value)"><input type="number" value="${s.r}" onchange="setS(${i},${j},'r',this.value)"><input type="checkbox" ${s.d?"checked":""} onchange="setS(${i},${j},'d',this.checked)"><button class="x" onclick="rmS(${i},${j})">✕</button></div>`).join("")}
+ <button style="width:100%;margin-top:8px" onclick="addS(${i})">+ ПОДХОД</button></div>`}).join("")+
+ `<div class="gp r"><select id="ps" style="flex:1">${S.ex.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select><button onclick="addEx()">+ УПРАЖНЕНИЕ</button></div>
+ <div class="r"><button class="p" style="flex:1;padding:14px" onclick="finish()">ЗАВЕРШИТЬ ТРЕНИРОВКУ</button><button class="x" onclick="cancelW()">ОТМЕНА</button></div>`}
+function setS(i,j,k,v){const s=AW.ex[i].s[j];s[k]=k=="d"?(v?1:0):parseFloat(v)||0;saveAw();if(k=="d"){if(v)rest(90);rend()}}
+function addS(i){const s=AW.ex[i].s,l=s[s.length-1]||{w:0,r:8};s.push({w:l.w,r:l.r,d:0});saveAw();rend()}
+function rmS(i,j){AW.ex[i].s.splice(j,1);saveAw();rend()}
+function rmEx(i){AW.ex.splice(i,1);saveAw();rend()}
+function addEx(){const id=$("#ps").value,l=last(id),b=exb(id);AW.ex.push({id,s:[{w:l?l[0][0]:b[4],r:l?l[0][1]:b[5],d:0}]});saveAw();rend()}
+function cancelW(){AW=null;saveAw();rend()}
+function finish(){
+ const ex=AW.ex.map(e=>({id:e.id,s:e.s.filter(s=>s.d).map(s=>[s.w,s.r])})).filter(e=>e.s.length);
+ if(!ex.length){toast("Отметь хотя бы один подход");return}
+ const w={id:"w"+Date.now(),date:td(),title:AW.title,dur:Math.round((Date.now()-AW.t0)/1000),ex};
+ S.wk.push(w);saveW(w);
+ if(AW.pid==S.act){S.ad=(AW.di+1)%P().days.length;saveCfg()}
+ AW=null;saveAw();RS=0;toast("Тренировка сохранена");go("home")}
+function rest(n){RS=n;rsN=1}
+setInterval(()=>{const m=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ if(RS>0){RS--;if(RS==0&&rsN){rsN=0;toast("Отдых окончен");try{TG.HapticFeedback.notificationOccurred("success")}catch(e){}}}
+ const t=$("#tm");if(t&&AW)t.textContent=m(Math.floor((Date.now()-AW.t0)/1000));const r=$("#rt");if(r)r.textContent=m(RS)},1000);
+function svg(v,bar){
+ if(!v.length)return '<div class="mu">Нет данных</div>';const W=320,H=150,mn=bar?0:Math.min(...v)*.97,mx=Math.max(...v)*1.03||1,y=a=>H-(a-mn)/(mx-mn||1)*H,x=i=>v.length==1?W/2:i*W/(v.length-1);
+ if(bar){const bw=Math.min(40,W/v.length*.7);return `<svg viewBox="-4 -4 ${W+8} ${H+8}" style="width:100%">${v.map((a,i)=>`<rect x="${(i+.5)*W/v.length-bw/2}" y="${y(a)}" width="${bw}" height="${H-y(a)}" fill="#CCFF00" rx="3"/>`).join("")}</svg>`}
+ return `<svg viewBox="-6 -6 ${W+12} ${H+12}" style="width:100%"><polyline fill="none" stroke="#CCFF00" stroke-width="2.5" points="${v.map((a,i)=>x(i)+","+y(a)).join(" ")}"/>${v.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a)}" r="4" fill="#050505" stroke="#CCFF00" stroke-width="2"/>`).join("")}</svg>`}
+function vProg(){
+ let L=[],V=[],bar=0,cap="";const sel=PM=="w"||PM=="e";
+ if(sel){cap=PM=="w"?"Рабочий вес":"Расчётный 1ПМ";S.wk.forEach(w=>{const e=w.ex.find(x=>x.id==PE);if(e&&e.s.length){L.push(fd(w.date));V.push(Math.round((PM=="w"?Math.max(...e.s.map(s=>s[0])):Math.max(...e.s.map(s=>e1(s[0],s[1]))))*10)/10)}})}
+ else if(PM=="t"){bar=1;cap="Недельный тоннаж, кг";const m={};S.wk.forEach(w=>{const k=Math.floor((new Date(w.date)-new Date("2024-01-01"))/6048e5);m[k]=(m[k]||0)+ton(w)});Object.keys(m).sort((a,b)=>a-b).slice(-10).forEach(k=>{L.push("н"+k);V.push(Math.round(m[k]))})}
+ else{cap="Вес тела, кг";bwKeys().slice(-30).forEach(k=>{L.push(fd(k));V.push(S.bw[k])})}
+ const rows=S.ex.map(x=>{let mw=0,be=0,d="";S.wk.forEach(w=>{const e=w.ex.find(q=>q.id==x[0]);if(e)e.s.forEach(s=>{if(s[0]>=mw){mw=s[0];d=w.date}be=Math.max(be,e1(s[0],s[1]))})});return mw?`<tr><td>${esc(x[1])}</td><td>${f1(mw)}</td><td class="li">${f1(be)}</td><td class="mu">${fd(d)}</td></tr>`:""}).join("");
+ return hd(3,"АНАЛИТИКА","Прогресс")+`<div class="r" style="margin-bottom:10px">${[["w","Рабочий вес"],["e","1ПМ"],["t","Тоннаж"],["b","Вес тела"]].map(x=>`<button class="${PM==x[0]?"p":""}" onclick="PM='${x[0]}';rend()">${x[1]}</button>`).join("")}</div>
+ ${sel?`<select onchange="PE=this.value;rend()" style="margin-bottom:10px">${S.ex.map(x=>`<option value="${x[0]}" ${x[0]==PE?"selected":""}>${esc(x[1])}</option>`).join("")}</select>`:""}
+ <div class="gp"><div class="hd"><span class="lbl">${cap}</span><span class="m li">${V.length?"пик "+Math.max(...V):""}</span></div>${svg(V,bar)}<div class="r sb mu"><span>${L[0]||""}</span><span>${L[L.length-1]||""}</span></div></div>
+ <div class="gp"><div class="hd"><span class="lbl">Личные рекорды</span></div><table><tr><th>Упражнение</th><th>Макс</th><th>1ПМ</th><th>Дата</th></tr>${rows||'<tr><td class="mu" colspan="4">Пока нет записей</td></tr>'}</table></div>`}
+function vPgm(){
+ return hd(4,"ПЛАНИРОВАНИЕ","Программы")+`<div class="gp r"><input id="pn" placeholder="Название новой программы" style="flex:1"><button class="p" onclick="newP()">+ СОЗДАТЬ</button></div>`+
+ S.pg.map(p=>`<div class="gp" style="${p.id==S.act?"border-color:#CCFF0066":""}"><div class="hd"><div><h3>${esc(p.name)}</h3><span class="lbl ${p.id==S.act?"li":""}">${p.id==S.act?"● активная":"шаблон"}</span></div>
+ <div class="r">${p.id==S.act?"":`<button onclick="actP('${p.id}')">СДЕЛАТЬ АКТИВНОЙ</button>`}<button onclick="dupP('${p.id}')">КОПИЯ</button>${S.pg.length>1?`<button class="x" onclick="delP('${p.id}')">✕</button>`:""}</div></div>
+ ${p.days.map((d,di)=>`<div style="margin-bottom:12px"><div class="r sb"><b>${di+1}. ${esc(d.n)}</b><button class="x" onclick="delDay('${p.id}',${di})">удалить день</button></div>
+ ${d.e.map((e,ei)=>`<div class="r sb mu" style="padding:4px 0"><span>${esc(exb(e[0])[1])}</span><span class="r"><input type="number" value="${e[1]}" style="width:50px;padding:5px" onchange="setN('${p.id}',${di},${ei},this.value)"> подх.<button class="x" onclick="delE('${p.id}',${di},${ei})">✕</button></span></div>`).join("")}
+ <div class="r" style="margin-top:6px"><select id="s_${p.id}_${di}" style="flex:1">${S.ex.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select><button onclick="addE('${p.id}',${di})">+</button></div></div>`).join("")}
+ <div class="r"><input id="d_${p.id}" placeholder="Новый день" style="flex:1"><button onclick="addDay('${p.id}')">+ ДЕНЬ</button></div></div>`).join("")+
+ `<div class="gp"><div class="hd"><span class="lbl">Библиотека упражнений</span></div><div class="g" style="margin-bottom:10px"><input id="xn" placeholder="Название упражнения"><div class="g c2"><select id="xm">${["Грудь","Спина","Ноги","Плечи","Руки","Кор"].map(x=>`<option>${x}</option>`).join("")}</select><select id="xe">${["Штанга","Гантели","Тренажёр","Блок","Свой вес"].map(x=>`<option>${x}</option>`).join("")}</select></div><button class="p" onclick="newEx()">+ ДОБАВИТЬ В БАЗУ</button></div>
+ ${S.ex.map(x=>`<div class="r sb mu" style="padding:4px 0"><span>${esc(x[1])} · ${x[2]}</span><button class="x" onclick="delX('${x[0]}')">✕</button></div>`).join("")}</div>`}
+const upd=p=>{savePg(p);rend()};
+function newP(){const n=$("#pn").value.trim();if(!n)return;const p={id:"p"+Date.now(),name:n,days:[{n:"День 1",e:[]}]};S.pg.push(p);upd(p)}
+function actP(id){S.act=id;S.ad=0;saveCfg();rend()}
+function dupP(id){const p=JSON.parse(JSON.stringify(pgs(id)));p.id="p"+Date.now();p.name+=" (копия)";S.pg.push(p);upd(p)}
+function delP(id){S.pg=S.pg.filter(p=>p.id!=id);kv.del("pg_"+id);if(S.act==id){S.act=S.pg[0].id;S.ad=0;saveCfg()}rend()}
+function addDay(id){const n=$("#d_"+id).value.trim()||"День";const p=pgs(id);p.days.push({n,e:[]});upd(p)}
+function delDay(id,di){const p=pgs(id);if(p.days.length<2)return toast("Нужен хотя бы один день");p.days.splice(di,1);S.ad=0;saveCfg();upd(p)}
+function addE(id,di){const p=pgs(id);p.days[di].e.push([$("#s_"+id+"_"+di).value,3]);upd(p)}
+function delE(id,di,ei){const p=pgs(id);p.days[di].e.splice(ei,1);upd(p)}
+function setN(id,di,ei,v){const p=pgs(id);p.days[di].e[ei][1]=parseInt(v)||3;savePg(p)}
+function newEx(){const n=$("#xn").value.trim();if(!n)return;S.ex.push(["x"+Date.now(),n,$("#xm").value,$("#xe").value,0,8]);saveEx();rend()}
+function delX(id){S.ex=S.ex.filter(x=>x[0]!=id);saveEx();rend()}
+function vGoal(){
+ const G=S.goals,cw=curW(),dl=Math.max(1,Math.ceil((new Date(G.date)-Date.now())/864e5)),pace=(G.target-cw)/(dl/7);
+ const F=(id,l,v,t)=>`<div><div class="lbl" style="margin-bottom:4px">${l}</div><input id="${id}" type="${t||"number"}" step="0.1" value="${v}"></div>`;
+ return hd(5,"ПАРАМЕТРЫ","Цели и данные")+`<div class="gp g"><div class="g c2">${F("g1","Стартовый вес, кг",G.start)}${F("g2","Целевой вес, кг",G.target)}</div>${F("g3","Дата цели",G.date,"date")}<div class="g c2">${F("g4","Белок, г/сут",G.prot)}${F("g5","Калории, ккал/сут",G.kcal)}</div><button class="p" onclick="saveG()">СОХРАНИТЬ ЦЕЛИ</button></div>
+ <div class="gp"><div class="hd"><span class="lbl">Расчёт темпа</span></div><div class="g c2"><div><div class="lbl">Осталось дней</div><div class="big">${dl}</div></div><div><div class="lbl">Нужный темп</div><div class="big li">${pace>0?"+":""}${f1(pace)}<span style="font-size:11px"> кг/нед</span></div></div></div>
+ <div class="mu" style="margin-top:8px">Белок на кг веса: ${f1(G.prot/cw)} г/кг · реальный потолок натурала около +0.25–0.5 кг в неделю.</div></div>
+ <div class="gp"><div class="hd"><span class="lbl">Резервная копия</span></div><div class="r" style="margin-bottom:8px"><button class="p" onclick="expD()">ЭКСПОРТ</button><button onclick="impD()">ИМПОРТ</button><button class="x" onclick="resetD()">СБРОС</button></div><textarea id="bk" rows="4" style="width:100%;background:#000a;color:#F5F5F5;border:1px solid #1E1E1E;border-radius:9px;padding:8px;font:11px monospace" placeholder="Экспорт заполнит поле. Для импорта вставь сюда JSON."></textarea></div>`}
+function saveG(){const G=S.goals,g=i=>parseFloat($("#g"+i).value);G.start=g(1)||G.start;G.target=g(2)||G.target;G.date=$("#g3").value||G.date;G.prot=g(4)||G.prot;G.kcal=g(5)||G.kcal;saveCfg();toast("Цели сохранены");rend()}
+function expD(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("Скопировано в буфер")}catch(e){toast("Выдели и скопируй текст")}}
+function impD(){try{const o=JSON.parse($("#bk").value);if(!o.ex||!o.pg||!o.wk)throw 0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
+function resetD(){if(!resetD.c){resetD.c=1;toast("Нажми СБРОС ещё раз для подтверждения");setTimeout(()=>resetD.c=0,4000);return}S=seed();AW=null;saveAll();toast("Сброшено");go("home")}
+/* 3D-диск: Three.js грузится лениво после интерфейса; при ошибке остаётся SVG */
+const D3={cv:null,st:0,tx:.2,ty:-.4};
+const tload=()=>window.THREE?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function mount3(){const b=$("#d3");if(!b)return;
+ if(D3.cv){b.innerHTML="";b.appendChild(D3.cv);return}
+ if(D3.st)return;D3.st=1;
+ tload().then(()=>{init3();mount3()}).catch(()=>{})}
+function init3(){
+ const cv=document.createElement("canvas"),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(120,120,false);cv.style.cssText="width:100%;height:100%;display:block";
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,100);cam.position.set(0,.6,6);
+ sc.add(new THREE.AmbientLight(0xffffff,.55));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(4,5,4);sc.add(dl);
+ const pl=new THREE.PointLight(0xCCFF00,2.2,12);pl.position.set(-3,-1.5,3);sc.add(pl);
+ const g=new THREE.Group(),cyl=(rad,h,c,m,ro)=>{const geo=new THREE.CylinderGeometry(rad,rad,h,64);geo.rotateX(Math.PI/2);return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:ro}))};
+ g.add(cyl(1.75,.34,0x161616,.78,.32),cyl(1.15,.38,0x0e0e0e,.85,.25));
+ const hub=new THREE.Mesh(new THREE.TorusGeometry(.32,.08,16,48),new THREE.MeshStandardMaterial({color:0x777777,metalness:.95,roughness:.2}));hub.position.z=.16;g.add(hub);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.76,.03,16,96),new THREE.MeshBasicMaterial({color:0xCCFF00}));ring.position.z=.17;
+ const rb=ring.clone();rb.position.z=-.17;g.add(ring,rb);
+ const orb=new THREE.Mesh(new THREE.TorusGeometry(2.12,.01,8,96),new THREE.MeshBasicMaterial({color:0x333333}));orb.rotation.x=.45;sc.add(orb,g);
+ cv.addEventListener("pointermove",e=>{const q=cv.getBoundingClientRect();D3.ty=((e.clientX-q.left)/q.width-.5)*1.4;D3.tx=((e.clientY-q.top)/q.height-.5)*.9});
+ let t0=0;const loop=t=>{requestAnimationFrame(loop);if(!cv.isConnected||document.hidden||t-t0<33)return;t0=t;
+  D3.ty+=.012;g.rotation.y+=(D3.ty-g.rotation.y)*.08;g.rotation.x+=(D3.tx-g.rotation.x)*.08;orb.rotation.z-=.01;r.render(sc,cam)};
+ requestAnimationFrame(loop);D3.cv=cv}
+rend();load();
 </script></body></html>
