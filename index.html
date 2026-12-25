@@ -44,12 +44,12 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 const td=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const f1=n=>String(Math.round(n*10)/10),fd=d=>d.split("-").reverse().join(".").slice(0,5);
 const EXS=[["bench","Жим лёжа","Грудь","Штанга",70,8],["incl_db","Жим гантелей наклон","Грудь","Гантели",24,10],["hammer","Хаммер","Грудь","Тренажёр",65,10],["fly","Бабочка","Грудь","Тренажёр",25,12],["lat","Махи в стороны","Плечи","Гантели",14,12],["rear","Задняя дельта","Плечи","Тренажёр",20,12],["vpull","Верхний блок","Спина","Блок",80,10],["brow","Тяга в наклоне","Спина","Штанга",80,8],["lrow","Нижний блок","Спина","Блок",65,10],["fpull","Face pull","Плечи","Блок",20,12],["bbcurl","Штанга на бицепс","Руки","Штанга",52,10],["hamm","Молотки","Руки","Гантели",20,10],["squat","Присед","Ноги","Штанга",70,8],["rdl","Румынская тяга","Ноги","Штанга",50,8],["lpress","Жим ногами","Ноги","Тренажёр",120,10],["lext","Разгибания","Ноги","Тренажёр",55,12],["lcurl","Сгибания","Ноги","Тренажёр",55,12],["calf","Икры","Ноги","Тренажёр",60,12],["incb","Наклонный жим штанги","Грудь","Штанга",55,8],["dips","Брусья","Грудь","Свой вес",0,8],["cross","Кроссовер","Грудь","Блок",15,12],["ohp","Жим гантелей сидя","Плечи","Гантели",22,8],["cabl","Махи на блоке","Плечи","Блок",8,12],["trioh","Трицепс из-за головы","Руки","Гантели",12,10],["tripd","Трицепс на блоке","Руки","Блок",30,10]];
-const seed=()=>({ex:EXS.map(x=>x.slice()),pg:[{id:"p1",name:"Мой сплит 4 дня",days:[
+const seed=()=>({ex:EXS.map(x=>[x[0],x[1],x[2],x[3],0,x[5]]),pg:[{id:"p1",name:"Мой сплит 4 дня",days:[
  {n:"Грудь + плечи",e:[["bench",4],["incl_db",3],["hammer",3],["fly",3],["lat",3],["rear",3]]},
  {n:"Спина + бицепс",e:[["vpull",4],["brow",4],["lrow",3],["fpull",3],["bbcurl",3],["hamm",3]]},
  {n:"Ноги",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",4]]},
  {n:"Грудь + руки",e:[["incb",4],["dips",3],["cross",3],["ohp",3],["cabl",3],["trioh",3],["tripd",3]]}]}],
- act:"p1",ad:0,goals:{start:72,target:82,date:"2027-06-01",prot:150,kcal:3100},bw:{},pr:{},wk:[]});
+ act:"p1",ad:0,goals:{start:70,target:75,date:"2027-06-01",prot:140,kcal:2800},bw:{},pr:{},wk:[]});
 let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0;
 const saveCfg=()=>kv.set("cfg",{act:S.act,ad:S.ad,goals:S.goals}),saveEx=()=>kv.set("ex",S.ex),savePg=p=>kv.set("pg_"+p.id,p),saveW=w=>kv.set("w_"+w.id,w),savePr=d=>kv.set("pr_"+d,S.pr[d]||[]),saveAw=()=>AW?kv.set("aw",AW):kv.del("aw");
 const saveBw=d=>{const m=d.slice(0,7),o={};Object.keys(S.bw).filter(k=>k.startsWith(m)).forEach(k=>o[k]=S.bw[k]);kv.set("bw_"+m,o)};
@@ -74,7 +74,7 @@ const hd=(n,s,t)=>`<div class="lbl li">[0${n}] ${s}</div><h1>${t}</h1>`;
 const NAV=[["home","01","Главная"],["work","02","Сессия"],["prog","03","Прогресс"],["pgm","04","Программы"],["goal","05","Цели"]];
 const go=r=>{R=r;rend();scrollTo(0,0)};
 function rend(){$("#nv").innerHTML=NAV.map(n=>`<button class="${R==n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
- $("#v").innerHTML={home:vHome,work:vWork,prog:vProg,pgm:vPgm,goal:vGoal}[R]();if(R=="home")mount3()}
+ $("#v").innerHTML={home:vHome,work:vWork,prog:vProg,pgm:vPgm,goal:vGoal,wd:vWd2}[R]();if(R=="home")mount3()}
 const PRE=[["Коктейль",40],["Скуп порошка",25],["Молоко 450 мл",15],["Яйцо",6],["Творог 200 г",30],["Мясо 200 г",40],["Домашняя еда",30]];
 function vHome(){
  const t=td(),pg=P(),day=pg.days[S.ad%pg.days.length],G=S.goals,pr=S.pr[t]||[],ps=pr.reduce((a,b)=>a+b.g,0),cw=curW();
@@ -98,7 +98,7 @@ function vHome(){
  <div class="r" style="margin:10px 0">${PRE.map((x,i)=>`<button onclick="addPr(${i})">+${x[1]} ${x[0]}</button>`).join("")}</div>
  <div class="r"><input id="cg" type="number" placeholder="г" style="width:80px"><button onclick="addPr(-1)">+ СВОЁ</button></div>
  ${pr.map((x,i)=>`<div class="r sb mu" style="padding:5px 0"><span>${esc(x.n)} — ${x.g} г</span><button class="x" onclick="delPr(${i})">✕</button></div>`).join("")}</div>
- <div class="gp"><div class="hd"><span class="lbl">Последние сессии</span></div>${S.wk.slice(-4).reverse().map(w=>`<div class="r sb" style="padding:6px 0"><div><b>${esc(w.title)}</b><div class="mu">${fd(w.date)} · ${Math.round(w.dur/60)} мин</div></div><span class="m li">${Math.round(ton(w)).toLocaleString("ru")} кг</span></div>`).join("")||'<div class="mu">Пока нет тренировок</div>'}</div>`}
+ <div class="gp"><div class="hd"><span class="lbl">Последние сессии</span></div>${S.wk.slice(-10).reverse().map(w=>`<div class="r sb" style="padding:6px 0;cursor:pointer" onclick="openW('${w.id}')"><div><b>${esc(w.title)}</b><div class="mu">${fd(w.date)} · ${Math.round(w.dur/60)} мин</div></div><span class="m li">${Math.round(ton(w)).toLocaleString("ru")} кг</span></div>`).join("")||'<div class="mu">Пока нет тренировок</div>'}</div>`}
 function setBw(){const v=parseFloat($("#bw").value);if(!v)return;S.bw[td()]=v;saveBw(td());toast("Вес записан");rend()}
 function addPr(i){const t=td(),g=i<0?+$("#cg").value:PRE[i][1];if(!g)return;(S.pr[t]=S.pr[t]||[]).push({n:i<0?"Своё":PRE[i][0],g});savePr(t);rend()}
 function delPr(i){const t=td();S.pr[t].splice(i,1);savePr(t);rend()}
@@ -110,26 +110,27 @@ function startEmpty(){AW={title:"Свободная сессия",t0:Date.now(),
 function vWork(){
  if(!AW){const pg=P();return hd(2,"ЛОГГЕР","Сессия")+`<div class="gp"><div class="lbl" style="margin-bottom:8px">Выбери день программы</div>${pg.days.map((d,i)=>`<button style="width:100%;margin-bottom:6px;text-align:left" class="${i==S.ad?"p":""}" onclick="startDay(${i})">${i+1}. ${esc(d.n)} · ${d.e.length} упр.</button>`).join("")}<button style="width:100%" onclick="startEmpty()">ПУСТАЯ СЕССИЯ</button></div>`}
  return hd(2,"АКТИВНЫЙ ЛОГГЕР",esc(AW.title))+`<div class="gp r sb"><div><div class="lbl">Время</div><div class="big" id="tm">00:00</div></div><div><div class="lbl">Отдых</div><div class="big li" id="rt">00:00</div></div>
- <div class="r"><button onclick="rest(60)">60</button><button onclick="rest(90)">90</button><button onclick="rest(120)">120</button></div></div>`+
+ <div class="r"><button onclick="rest(60)">+60</button><button onclick="rest(90)">+90</button><button onclick="rest(120)">+120</button><button onclick="rest(180)">+180</button><button class="x" onclick="rest(0)">✕</button></div></div>`+
  AW.ex.map((e,i)=>{const b=exb(e.id),l=last(e.id);return `<div class="gp"><div class="hd"><div><h3>${esc(b[1])}</h3><span class="lbl li">${b[2]} // ${b[3]}</span></div><button class="x" onclick="rmEx(${i})">УДАЛИТЬ</button></div>
  ${e.s.map((s,j)=>`<div class="sr"><span class="mu">${j+1}</span><span class="mu">${l&&l[j]?f1(l[j][0])+"×"+l[j][1]:"—"}</span><input type="number" step="0.5" value="${s.w}" onchange="setS(${i},${j},'w',this.value)"><input type="number" value="${s.r}" onchange="setS(${i},${j},'r',this.value)"><input type="checkbox" ${s.d?"checked":""} onchange="setS(${i},${j},'d',this.checked)"><button class="x" onclick="rmS(${i},${j})">✕</button></div>`).join("")}
- <button style="width:100%;margin-top:8px" onclick="addS(${i})">+ ПОДХОД</button></div>`}).join("")+
+ <button style="width:100%;margin:8px 0" onclick="addS(${i})">+ ПОДХОД</button><input maxlength="200" placeholder="Комментарий к упражнению" value="${esc(e.n||"")}" onchange="AW.ex[${i}].n=this.value;saveAw()"></div>`}).join("")+
  `<div class="gp r"><select id="ps" style="flex:1">${S.ex.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select><button onclick="addEx()">+ УПРАЖНЕНИЕ</button></div>
+ <div class="gp"><input maxlength="300" placeholder="Комментарий к тренировке: самочувствие, поясница…" value="${esc(AW.note||"")}" onchange="AW.note=this.value;saveAw()"></div>
  <div class="r"><button class="p" style="flex:1;padding:14px" onclick="finish()">ЗАВЕРШИТЬ ТРЕНИРОВКУ</button><button class="x" onclick="cancelW()">ОТМЕНА</button></div>`}
-function setS(i,j,k,v){const s=AW.ex[i].s[j];s[k]=k=="d"?(v?1:0):parseFloat(v)||0;saveAw();if(k=="d"){if(v)rest(90);rend()}}
+function setS(i,j,k,v){const s=AW.ex[i].s[j];s[k]=k=="d"?(v?1:0):parseFloat(v)||0;saveAw();if(k=="d"){if(v&&RS==0)rest(90);rend()}}
 function addS(i){const s=AW.ex[i].s,l=s[s.length-1]||{w:0,r:8};s.push({w:l.w,r:l.r,d:0});saveAw();rend()}
 function rmS(i,j){AW.ex[i].s.splice(j,1);saveAw();rend()}
 function rmEx(i){AW.ex.splice(i,1);saveAw();rend()}
 function addEx(){const id=$("#ps").value,l=last(id),b=exb(id);AW.ex.push({id,s:[{w:l?l[0][0]:b[4],r:l?l[0][1]:b[5],d:0}]});saveAw();rend()}
 function cancelW(){AW=null;saveAw();rend()}
 function finish(){
- const ex=AW.ex.map(e=>({id:e.id,s:e.s.filter(s=>s.d).map(s=>[s.w,s.r])})).filter(e=>e.s.length);
+ const ex=AW.ex.map(e=>({id:e.id,s:e.s.filter(s=>s.d).map(s=>[s.w,s.r]),...(e.n?{n:e.n}:{})})).filter(e=>e.s.length);
  if(!ex.length){toast("Отметь хотя бы один подход");return}
- const w={id:"w"+Date.now(),date:td(),title:AW.title,dur:Math.round((Date.now()-AW.t0)/1000),ex};
+ const w={id:"w"+Date.now(),date:td(),title:AW.title,dur:Math.round((Date.now()-AW.t0)/1000),note:AW.note||"",ex};
  S.wk.push(w);saveW(w);
  if(AW.pid==S.act){S.ad=(AW.di+1)%P().days.length;saveCfg()}
  AW=null;saveAw();RS=0;toast("Тренировка сохранена");go("home")}
-function rest(n){RS=n;rsN=1}
+function rest(n){RS=n?RS+n:0;rsN=1}
 setInterval(()=>{const m=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
  if(RS>0){RS--;if(RS==0&&rsN){rsN=0;toast("Отдых окончен");try{TG.HapticFeedback.notificationOccurred("success")}catch(e){}}}
  const t=$("#tm");if(t&&AW)t.textContent=m(Math.floor((Date.now()-AW.t0)/1000));const r=$("#rt");if(r)r.textContent=m(RS)},1000);
@@ -180,6 +181,28 @@ function saveG(){const G=S.goals,g=i=>parseFloat($("#g"+i).value);G.start=g(1)||
 function expD(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("Скопировано в буфер")}catch(e){toast("Выдели и скопируй текст")}}
 function impD(){try{const o=JSON.parse($("#bk").value);if(!o.ex||!o.pg||!o.wk)throw 0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
 function resetD(){if(!resetD.c){resetD.c=1;toast("Нажми СБРОС ещё раз для подтверждения");setTimeout(()=>resetD.c=0,4000);return}S=seed();AW=null;saveAll();toast("Сброшено");go("home")}
+let WD=null;
+const gw=()=>S.wk.find(x=>x.id==WD);
+function vWd2(){const w=gw();if(!w)return vHome();
+ return `<button onclick="go('home')" style="margin-bottom:10px">← НАЗАД</button>`+hd(1,fd(w.date)+" · "+Math.round(w.dur/60)+" мин",esc(w.title))+
+ `<div class="gp"><div class="lbl" style="margin-bottom:6px">Комментарий к тренировке</div><input maxlength="300" value="${esc(w.note||"")}" placeholder="Самочувствие, что пошло не так…" onchange="eN(-1,this.value)"></div>`+
+ w.ex.map((e,ei)=>`<div class="gp"><div class="hd"><h3>${esc(exb(e.id)[1])}</h3><span class="mu">макс ${f1(Math.max(...e.s.map(s=>s[0])))} кг</span></div>
+ <div class="sr" style="border:0"><span></span><span></span><span class="lbl">кг</span><span class="lbl">повт</span><span></span><span></span></div>
+ ${e.s.map((s,si)=>`<div class="sr"><span class="mu">${si+1}</span><span></span><input type="number" step="0.5" value="${s[0]}" onchange="eS(${ei},${si},0,this.value)"><input type="number" value="${s[1]}" onchange="eS(${ei},${si},1,this.value)"><span></span><button class="x" onclick="dS(${ei},${si})">✕</button></div>`).join("")}
+ <button style="width:100%;margin:8px 0" onclick="aS(${ei})">+ ПОДХОД</button><input maxlength="200" placeholder="Комментарий к упражнению" value="${esc(e.n||"")}" onchange="eN(${ei},this.value)"></div>`).join("")+
+ `<div class="gp r"><select id="ax" style="flex:1">${S.ex.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select><button onclick="aE()">+ УПРАЖНЕНИЕ</button></div>
+ <div class="gp r sb"><div><div class="lbl">Тоннаж</div><div class="big li">${Math.round(ton(w)).toLocaleString("ru")} кг</div></div><button class="x" onclick="dW()">УДАЛИТЬ ТРЕНИРОВКУ</button></div>`}
+function eS(ei,si,k,v){const w=gw();w.ex[ei].s[si][k]=parseFloat(v)||0;saveW(w);toast("Сохранено")}
+function aS(ei){const w=gw(),s=w.ex[ei].s,l=s[s.length-1]||[0,8];s.push([l[0],l[1]]);saveW(w);rend()}
+function dS(ei,si){const w=gw();w.ex[ei].s.splice(si,1);if(!w.ex[ei].s.length)w.ex.splice(ei,1);saveW(w);rend()}
+function eN(ei,v){const w=gw();if(ei<0)w.note=v;else w.ex[ei].n=v;saveW(w)}
+function aE(){const w=gw(),id=$("#ax").value,b=exb(id);w.ex.push({id,s:[[b[4],b[5]]]});saveW(w);rend()}
+function dW(){if(!dW.c){dW.c=1;toast("Нажми ещё раз для удаления");setTimeout(()=>dW.c=0,4000);return}S.wk=S.wk.filter(x=>x.id!=WD);kv.del("w_"+WD);WD=null;dW.c=0;go("home")}
+const openW=id=>{WD=id;go("wd")};
+function vWd(){const w=S.wk.find(x=>x.id==WD);if(!w)return vHome();
+ return `<button onclick="go('home')" style="margin-bottom:10px">← НАЗАД</button>`+hd(1,fd(w.date)+" · "+Math.round(w.dur/60)+" мин",esc(w.title))+
+ w.ex.map(e=>`<div class="gp"><h3>${esc(exb(e.id)[1])}</h3>${e.s.map((s,i)=>`<div class="r sb" style="padding:5px 0;border-bottom:1px solid #ffffff0a"><span class="mu">подход ${i+1}</span><span class="m">${f1(s[0])} кг × ${s[1]}</span></div>`).join("")}<div class="mu" style="margin-top:6px">максимум ${f1(Math.max(...e.s.map(s=>s[0])))} кг</div></div>`).join("")+
+ `<div class="gp"><div class="lbl">Тоннаж сессии</div><div class="big li">${Math.round(ton(w)).toLocaleString("ru")} кг</div></div>`}
 /* 3D-диск: Three.js грузится лениво после интерфейса; при ошибке остаётся SVG */
 const D3={cv:null,st:0,tx:.2,ty:-.4};
 const tload=()=>window.THREE?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
