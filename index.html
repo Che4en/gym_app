@@ -4,7 +4,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050505;--sf:#0C0C0C;--bd:#1E1E1E;--li:#CCFF00;--tx:#F5F5F5;--mu:#7A7A7A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#050505;--sf:#0C0C0C;--bd:#1E1E1E;--li:#CCFF00;--tx:#F5F5F5;--mu:#7A7A7A;box-sizing:border-box;padding-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif;max-width:600px;margin:0 auto;padding:14px 14px 96px;background-image:linear-gradient(90deg,#ffffff05 1px,transparent 1px),linear-gradient(#ffffff05 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
 h1{font:700 24px/1.15 Unbounded,Inter,sans-serif;margin:6px 0 14px}h3{font:500 15px Unbounded,Inter,sans-serif;margin:0 0 4px}
@@ -29,7 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px 3px;b
 <nav id="nv"></nav>
 <script>
 const TG=window.Telegram&&Telegram.WebApp;
-if(TG){try{TG.ready();TG.expand();TG.setHeaderColor("#050505");TG.setBackgroundColor("#050505")}catch(e){}}
+if(TG){try{TG.ready();TG.expand();TG.setHeaderColor("#050505");TG.setBackgroundColor("#050505")}catch(e){}try{TG.disableVerticalSwipes()}catch(e){}try{if(/ios|android/.test(TG.platform))TG.requestFullscreen()}catch(e){}}
 const CS=TG&&TG.initData&&TG.CloudStorage?TG.CloudStorage:null;
 const ls={s:(k,v)=>{try{localStorage.setItem("at_"+k,v)}catch(e){}},d:k=>{try{localStorage.removeItem("at_"+k)}catch(e){}}};
 const kv={
@@ -50,7 +50,7 @@ const seed=()=>({ex:EXS.map(x=>[x[0],x[1],x[2],x[3],0,x[5]]),pg:[{id:"p1",name:"
  {n:"Ноги",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",4]]},
  {n:"Грудь + руки",e:[["incb",4],["dips",3],["cross",3],["ohp",3],["cabl",3],["trioh",3],["tripd",3]]}]}],
  act:"p1",ad:0,goals:{start:70,target:75,date:"2027-06-01",prot:140,kcal:2800},bw:{},pr:{},wk:[]});
-let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0;
+let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0,RE=0;
 const saveCfg=()=>kv.set("cfg",{act:S.act,ad:S.ad,goals:S.goals}),saveEx=()=>kv.set("ex",S.ex),savePg=p=>kv.set("pg_"+p.id,p),saveW=w=>kv.set("w_"+w.id,w),savePr=d=>kv.set("pr_"+d,S.pr[d]||[]),saveAw=()=>AW?kv.set("aw",AW):kv.del("aw");
 const saveBw=d=>{const m=d.slice(0,7),o={};Object.keys(S.bw).filter(k=>k.startsWith(m)).forEach(k=>o[k]=S.bw[k]);kv.set("bw_"+m,o)};
 function saveAll(){saveCfg();saveEx();S.pg.forEach(savePg);S.wk.forEach(saveW);[...new Set(Object.keys(S.bw).map(d=>d.slice(0,7)))].forEach(m=>saveBw(m+"-01"));Object.keys(S.pr).forEach(savePr);saveAw()}
@@ -63,7 +63,7 @@ async function load(){
   S.bw={};S.pr={};ks.filter(k=>k.startsWith("bw_")).forEach(k=>Object.assign(S.bw,j(k)));
   ks.filter(k=>k.startsWith("pr_")).forEach(k=>S.pr[k.slice(3)]=j(k)||[]);
   S.wk=ks.filter(k=>k.startsWith("w_")).map(j).filter(Boolean).sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);
-  AW=j("aw");if(!S.pg.find(p=>p.id==S.act))S.act=S.pg[0].id}
+  AW=j("aw");if(AW&&AW.re>Date.now()){RE=AW.re;RS=Math.ceil((RE-Date.now())/1000)}if(!S.pg.find(p=>p.id==S.act))S.act=S.pg[0].id}
  rend()}
 const P=()=>S.pg.find(p=>p.id==S.act)||S.pg[0],pgs=id=>S.pg.find(p=>p.id==id),exb=id=>S.ex.find(x=>x[0]==id)||[id,id,"","",0,8];
 const e1=(w,r)=>r<=1?w:w*(1+r/30),ton=w=>w.ex.reduce((a,e)=>a+e.s.reduce((b,s)=>b+s[0]*s[1],0),0);
@@ -109,7 +109,7 @@ function startDay(di){
 function startEmpty(){AW={title:"Свободная сессия",t0:Date.now(),pid:null,di:0,ex:[]};saveAw();rend()}
 function vWork(){
  if(!AW){const pg=P();return hd(2,"ЛОГГЕР","Сессия")+`<div class="gp"><div class="lbl" style="margin-bottom:8px">Выбери день программы</div>${pg.days.map((d,i)=>`<button style="width:100%;margin-bottom:6px;text-align:left" class="${i==S.ad?"p":""}" onclick="startDay(${i})">${i+1}. ${esc(d.n)} · ${d.e.length} упр.</button>`).join("")}<button style="width:100%" onclick="startEmpty()">ПУСТАЯ СЕССИЯ</button></div>`}
- return hd(2,"АКТИВНЫЙ ЛОГГЕР",esc(AW.title))+`<div class="gp r sb"><div><div class="lbl">Время</div><div class="big" id="tm">00:00</div></div><div><div class="lbl">Отдых</div><div class="big li" id="rt">00:00</div></div>
+ return hd(2,"АКТИВНЫЙ ЛОГГЕР",esc(AW.title))+`<div class="gp r sb"><div><div class="lbl">Время</div><div class="big" id="tm">00:00</div></div><div><div class="lbl">Тоннаж</div><div class="big" id="tn">0</div></div><div><div class="lbl">Отдых</div><div class="big li" id="rt">00:00</div></div>
  <div class="r"><button onclick="rest(60)">+60</button><button onclick="rest(90)">+90</button><button onclick="rest(120)">+120</button><button onclick="rest(180)">+180</button><button class="x" onclick="rest(0)">✕</button></div></div>`+
  AW.ex.map((e,i)=>{const b=exb(e.id),l=last(e.id);return `<div class="gp"><div class="hd"><div><h3>${esc(b[1])}</h3><span class="lbl li">${b[2]} // ${b[3]}</span></div><div class="r"><button class="x" onclick="mvX(${i},-1)">↑</button><button class="x" onclick="mvX(${i},1)">↓</button><button class="x" onclick="rmEx(${i})">УДАЛИТЬ</button></div></div>
  ${e.s.map((s,j)=>`<div class="sr"><span class="mu">${j+1}</span><span class="mu">${l&&l[j]?f1(l[j][0])+"×"+l[j][1]:"—"}</span><input type="number" step="0.5" value="${s.w}" onchange="setS(${i},${j},'w',this.value)"><input type="number" value="${s.r}" onchange="setS(${i},${j},'r',this.value)"><input type="checkbox" ${s.d?"checked":""} onchange="setS(${i},${j},'d',this.checked)"><button class="x" onclick="rmS(${i},${j})">✕</button></div>`).join("")}
@@ -122,18 +122,18 @@ function addS(i){const s=AW.ex[i].s,l=s[s.length-1]||{w:0,r:8};s.push({w:l.w,r:l
 function rmS(i,j){AW.ex[i].s.splice(j,1);saveAw();rend()}
 function rmEx(i){AW.ex.splice(i,1);saveAw();rend()}
 function addEx(){const id=$("#ps").value,l=last(id),b=exb(id);AW.ex.push({id,s:[{w:l?l[0][0]:b[4],r:l?l[0][1]:b[5],d:0}]});saveAw();rend()}
-function cancelW(){AW=null;saveAw();rend()}
+function cancelW(){AW=null;RS=0;RE=0;saveAw();rend()}
 function finish(){
  const ex=AW.ex.map(e=>({id:e.id,s:e.s.filter(s=>s.d).map(s=>[s.w,s.r]),...(e.n?{n:e.n}:{})})).filter(e=>e.s.length);
  if(!ex.length){toast("Отметь хотя бы один подход");return}
  const w={id:"w"+Date.now(),date:td(),title:AW.title,dur:Math.round((Date.now()-AW.t0)/1000),note:AW.note||"",ex};
  S.wk.push(w);saveW(w);
  if(AW.pid==S.act){S.ad=(AW.di+1)%P().days.length;saveCfg()}
- AW=null;saveAw();RS=0;toast("Тренировка сохранена");go("home")}
-function rest(n){RS=n?RS+n:0;rsN=1}
+ AW=null;saveAw();RS=0;RE=0;toast("Тренировка сохранена");go("home")}
+function rest(n){RE=n?Math.max(RE,Date.now())+n*1000:0;RS=Math.max(0,Math.ceil((RE-Date.now())/1000));rsN=1;if(AW){AW.re=RE;saveAw()}}
 setInterval(()=>{const m=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
- if(RS>0){RS--;if(RS==0&&rsN){rsN=0;toast("Отдых окончен");try{TG.HapticFeedback.notificationOccurred("success")}catch(e){}}}
- const t=$("#tm");if(t&&AW)t.textContent=m(Math.floor((Date.now()-AW.t0)/1000));const r=$("#rt");if(r)r.textContent=m(RS)},1000);
+ if(RS>0||RE){RS=Math.max(0,Math.ceil((RE-Date.now())/1000));if(RS==0&&rsN){rsN=0;toast("Отдых окончен");try{TG.HapticFeedback.notificationOccurred("success")}catch(e){}}}
+ const t=$("#tm");if(t&&AW)t.textContent=m(Math.floor((Date.now()-AW.t0)/1000));const q=$("#tn");if(q&&AW)q.textContent=Math.round(AW.ex.reduce((a,e)=>a+e.s.reduce((b,s)=>b+(s.d?s.w*s.r:0),0),0)).toLocaleString("ru");const r=$("#rt");if(r)r.textContent=m(RS)},1000);
 function svg(v,bar){
  if(!v.length)return '<div class="mu">Нет данных</div>';const W=320,H=150,mn=bar?0:Math.min(...v)*.97,mx=Math.max(...v)*1.03||1,y=a=>H-(a-mn)/(mx-mn||1)*H,x=i=>v.length==1?W/2:i*W/(v.length-1);
  if(bar){const bw=Math.min(40,W/v.length*.7);return `<svg viewBox="-4 -4 ${W+8} ${H+8}" style="width:100%">${v.map((a,i)=>`<rect x="${(i+.5)*W/v.length-bw/2}" y="${y(a)}" width="${bw}" height="${H-y(a)}" fill="#CCFF00" rx="3"/>`).join("")}</svg>`}
@@ -176,17 +176,17 @@ function vGoal(){
  return hd(5,"ПАРАМЕТРЫ","Цели и данные")+`<div class="gp g"><div class="g c2">${F("g1","Стартовый вес, кг",G.start)}${F("g2","Целевой вес, кг",G.target)}</div>${F("g3","Дата цели",G.date,"date")}<div class="g c2">${F("g4","Белок, г/сут",G.prot)}${F("g5","Калории, ккал/сут",G.kcal)}</div><button class="p" onclick="saveG()">СОХРАНИТЬ ЦЕЛИ</button></div>
  <div class="gp"><div class="hd"><span class="lbl">Расчёт темпа</span></div><div class="g c2"><div><div class="lbl">Осталось дней</div><div class="big">${dl}</div></div><div><div class="lbl">Нужный темп</div><div class="big li">${pace>0?"+":""}${f1(pace)}<span style="font-size:11px"> кг/нед</span></div></div></div>
  <div class="mu" style="margin-top:8px">Белок на кг веса: ${f1(G.prot/cw)} г/кг · реальный потолок натурала около +0.25–0.5 кг в неделю.</div></div>
- <div class="gp"><div class="hd"><span class="lbl">Резервная копия</span></div><div class="r" style="margin-bottom:8px"><button class="p" onclick="expD()">ЭКСПОРТ</button><button onclick="impD()">ИМПОРТ</button><button class="x" onclick="resetD()">СБРОС</button></div><textarea id="bk" rows="4" style="width:100%;background:#000a;color:#F5F5F5;border:1px solid #1E1E1E;border-radius:9px;padding:8px;font:11px monospace" placeholder="Экспорт заполнит поле. Для импорта вставь сюда JSON."></textarea></div>`}
+ <div class="gp"><div class="hd"><span class="lbl">Резервная копия</span></div><div class="r" style="margin-bottom:8px"><button class="p" onclick="expD()">ЭКСПОРТ ВСЕГО</button><button onclick="impD()">ИМПОРТ</button><button class="x" onclick="resetD()">СБРОС</button></div><div class="r" style="margin-bottom:8px"><input id="bd" type="date" value="${td()}" style="width:150px"><button onclick="expDay()">ЭКСПОРТ ДНЯ</button></div><textarea id="bk" rows="4" style="width:100%;background:#000a;color:#F5F5F5;border:1px solid #1E1E1E;border-radius:9px;padding:8px;font:11px monospace" placeholder="Экспорт заполнит поле. Для импорта вставь сюда JSON."></textarea></div>`}
 function saveG(){const G=S.goals,g=i=>parseFloat($("#g"+i).value);G.start=g(1)||G.start;G.target=g(2)||G.target;G.date=$("#g3").value||G.date;G.prot=g(4)||G.prot;G.kcal=g(5)||G.kcal;saveCfg();toast("Цели сохранены");rend()}
 function expD(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("Скопировано в буфер")}catch(e){toast("Выдели и скопируй текст")}}
-function impD(){try{const o=JSON.parse($("#bk").value);if(!o.ex||!o.pg||!o.wk)throw 0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
+function impD(){try{const o=JSON.parse($("#bk").value);if(o.day){impDay(o);return}if(!o.ex||!o.pg||!o.wk)throw 0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
 function resetD(){if(!resetD.c){resetD.c=1;toast("Нажми СБРОС ещё раз для подтверждения");setTimeout(()=>resetD.c=0,4000);return}S=seed();AW=null;saveAll();toast("Сброшено");go("home")}
 let WD=null;
 const gw=()=>S.wk.find(x=>x.id==WD);
 function vWd2(){const w=gw();if(!w)return vHome();
  return `<button onclick="go('home')" style="margin-bottom:10px">← НАЗАД</button>`+hd(1,fd(w.date)+" · "+Math.round(w.dur/60)+" мин",esc(w.title))+
  `<div class="gp"><div class="lbl" style="margin-bottom:6px">Комментарий к тренировке</div><input maxlength="300" value="${esc(w.note||"")}" placeholder="Самочувствие, что пошло не так…" onchange="eN(-1,this.value)"></div>`+
- w.ex.map((e,ei)=>`<div class="gp"><div class="hd"><h3>${esc(exb(e.id)[1])}</h3><span class="mu">макс ${f1(Math.max(...e.s.map(s=>s[0])))} кг</span></div>
+ w.ex.map((e,ei)=>`<div class="gp"><div class="hd"><h3>${esc(exb(e.id)[1])}</h3><span class="mu">макс ${f1(Math.max(...e.s.map(s=>s[0])))} кг · тоннаж ${Math.round(e.s.reduce((a,s)=>a+s[0]*s[1],0))}</span></div>
  <div class="sr" style="border:0"><span></span><span></span><span class="lbl">кг</span><span class="lbl">повт</span><span></span><span></span></div>
  ${e.s.map((s,si)=>`<div class="sr"><span class="mu">${si+1}</span><span></span><input type="number" step="0.5" value="${s[0]}" onchange="eS(${ei},${si},0,this.value)"><input type="number" value="${s[1]}" onchange="eS(${ei},${si},1,this.value)"><span></span><button class="x" onclick="dS(${ei},${si})">✕</button></div>`).join("")}
  <button style="width:100%;margin:8px 0" onclick="aS(${ei})">+ ПОДХОД</button><input maxlength="200" placeholder="Комментарий к упражнению" value="${esc(e.n||"")}" onchange="eN(${ei},this.value)"></div>`).join("")+
@@ -205,6 +205,8 @@ function vWd(){const w=S.wk.find(x=>x.id==WD);if(!w)return vHome();
  `<div class="gp"><div class="lbl">Тоннаж сессии</div><div class="big li">${Math.round(ton(w)).toLocaleString("ru")} кг</div></div>`}
 function mvE(id,di,ei,d){const p=pgs(id),a=p.days[di].e,j=ei+d;if(j<0||j>=a.length)return;[a[ei],a[j]]=[a[j],a[ei]];upd(p)}
 function mvX(i,d){const a=AW.ex,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];saveAw();rend()}
+function expDay(){const d=$("#bd").value||td(),o={day:d,wk:S.wk.filter(w=>w.date==d),pr:{[d]:S.pr[d]||[]},bw:S.bw[d]?{[d]:S.bw[d]}:{}},t=JSON.stringify(o);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("День скопирован")}catch(e){toast("Выдели и скопируй текст")}}
+function impDay(o){(o.wk||[]).forEach(w=>{const i=S.wk.findIndex(x=>x.id==w.id);if(i<0)S.wk.push(w);else S.wk[i]=w;saveW(w)});S.wk.sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);Object.keys(o.pr||{}).forEach(k=>{S.pr[k]=o.pr[k];savePr(k)});Object.keys(o.bw||{}).forEach(k=>{S.bw[k]=o.bw[k];saveBw(k)});toast("День импортирован");go("home")}
 /* 3D-диск: Three.js грузится лениво после интерфейса; при ошибке остаётся SVG */
 const D3={cv:null,st:0,tx:.2,ty:-.4};
 const tload=()=>window.THREE?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
