@@ -43,27 +43,23 @@ const kv={
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const td=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const f1=n=>String(Math.round(n*10)/10),fd=d=>d.split("-").reverse().join(".").slice(0,5);
-const EXS=[["bench","Жим лёжа","Грудь","Штанга",70,8],["incl_db","Жим гантелей наклон","Грудь","Гантели",24,10],["hammer","Хаммер","Грудь","Тренажёр",65,10],["fly","Бабочка","Грудь","Тренажёр",25,12],["lat","Махи в стороны","Плечи","Гантели",14,12],["rear","Задняя дельта","Плечи","Тренажёр",20,12],["vpull","Верхний блок","Спина","Блок",80,10],["brow","Тяга в наклоне","Спина","Штанга",80,8],["lrow","Нижний блок","Спина","Блок",65,10],["fpull","Face pull","Плечи","Блок",20,12],["bbcurl","Штанга на бицепс","Руки","Штанга",52,10],["hamm","Молотки","Руки","Гантели",20,10],["squat","Присед","Ноги","Штанга",70,8],["rdl","Румынская тяга","Ноги","Штанга",50,8],["lpress","Жим ногами","Ноги","Тренажёр",120,10],["lext","Разгибания","Ноги","Тренажёр",55,12],["lcurl","Сгибания","Ноги","Тренажёр",55,12],["calf","Икры","Ноги","Тренажёр",60,12],["incb","Наклонный жим штанги","Грудь","Штанга",55,8],["dips","Брусья","Грудь","Свой вес",0,8],["cross","Кроссовер","Грудь","Блок",15,12],["ohp","Жим гантелей сидя","Плечи","Гантели",22,8],["cabl","Махи на блоке","Плечи","Блок",8,12],["trioh","Трицепс из-за головы","Руки","Гантели",12,10],["tripd","Трицепс на блоке","Руки","Блок",30,10]];
-const seed=()=>({ex:EXS.map(x=>[x[0],x[1],x[2],x[3],0,x[5]]),pg:[{id:"p1",name:"Мой сплит 4 дня",days:[
- {n:"Грудь + плечи",e:[["bench",4],["incl_db",3],["hammer",3],["fly",3],["lat",3],["rear",3]]},
- {n:"Спина + бицепс",e:[["vpull",4],["brow",4],["lrow",3],["fpull",3],["bbcurl",3],["hamm",3]]},
- {n:"Ноги",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",4]]},
- {n:"Грудь + руки",e:[["incb",4],["dips",3],["cross",3],["ohp",3],["cabl",3],["trioh",3],["tripd",3]]}]}],
- act:"p1",ad:0,goals:{start:70,target:75,date:"2027-06-01",prot:140,kcal:2800},bw:{},pr:{},wk:[]});
-let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0,RE=0;
+const EXS=[["bench","Жим лёжа","Грудь","Штанга",70,8],["incl_db","Жим гантелей наклон","Грудь","Гантели",24,10],["hammer","Хаммер","Грудь","Тренажёр",65,10],["fly","Бабочка","Грудь","Тренажёр",25,12],["lat","Махи в стороны","Плечи","Гантели",14,12],["rear","Задняя дельта","Плечи","Тренажёр",20,12],["vpull","Верхний блок","Спина","Блок",80,10],["brow","Тяга в наклоне","Спина","Штанга",80,8],["lrow","Нижний блок","Спина","Блок",65,10],["fpull","Face pull","Плечи","Блок",20,12],["bbcurl","Штанга на бицепс","Руки","Штанга",52,10],["hamm","Молотки","Руки","Гантели",20,10],["squat","Присед","Ноги","Штанга",70,8],["rdl","Румынская тяга","Ноги","Штанга",50,8],["lpress","Жим ногами","Ноги","Тренажёр",120,10],["lext","Разгибания","Ноги","Тренажёр",55,12],["lcurl","Сгибания","Ноги","Тренажёр",55,12],["calf","Икры","Ноги","Тренажёр",60,12],["incb","Наклонный жим штанги","Грудь","Штанга",55,8],["dips","Брусья","Грудь","Свой вес",0,8],["cross","Кроссовер","Грудь","Блок",15,12],["ohp","Жим гантелей сидя","Плечи","Гантели",22,8],["cabl","Махи на блоке","Плечи","Блок",8,12],["trioh","Трицепс из-за головы","Руки","Гантели",12,10],["tripd","Трицепс на блоке","Руки","Блок",30,10],["pullup","Подтягивания","Спина","Свой вес",0,8],["ohpb","Жим штанги стоя","Плечи","Штанга",0,8],["dl","Становая тяга","Спина","Штанга",0,5]];
+const seed=()=>({ex:EXS.map(x=>[x[0],x[1],x[2],x[3],0,x[5]]),pg:[],
+ act:"",ad:0,goals:{start:70,target:75,date:"2027-06-01",prot:140,kcal:2800},bw:{},pr:{},wk:[]});
+let S=seed(),AW=null,R="home",PM="w",PE="bench",RS=0,rsN=0,RE=0,LD=0;
 const saveCfg=()=>kv.set("cfg",{act:S.act,ad:S.ad,goals:S.goals}),saveEx=()=>kv.set("ex",S.ex),savePg=p=>kv.set("pg_"+p.id,p),saveW=w=>kv.set("w_"+w.id,w),savePr=d=>kv.set("pr_"+d,S.pr[d]||[]),saveAw=()=>AW?kv.set("aw",AW):kv.del("aw");
 const saveBw=d=>{const m=d.slice(0,7),o={};Object.keys(S.bw).filter(k=>k.startsWith(m)).forEach(k=>o[k]=S.bw[k]);kv.set("bw_"+m,o)};
 function saveAll(){saveCfg();saveEx();S.pg.forEach(savePg);S.wk.forEach(saveW);[...new Set(Object.keys(S.bw).map(d=>d.slice(0,7)))].forEach(m=>saveBw(m+"-01"));Object.keys(S.pr).forEach(savePr);saveAw()}
 async function load(){
  const o=await Promise.race([kv.all(),new Promise(r=>setTimeout(()=>r({}),5000))]),ks=Object.keys(o);
  const j=k=>{try{return JSON.parse(o[k])}catch(e){return null}};
- if(!ks.length){saveAll()}else{
+ LD=1;if(!ks.length){saveAll()}else{
   const c=j("cfg");if(c)Object.assign(S,c);const e=j("ex");if(e)S.ex=e;
   const pg=ks.filter(k=>k.startsWith("pg_")).map(j).filter(Boolean);if(pg.length)S.pg=pg.sort((a,b)=>a.id>b.id?1:-1);
   S.bw={};S.pr={};ks.filter(k=>k.startsWith("bw_")).forEach(k=>Object.assign(S.bw,j(k)));
   ks.filter(k=>k.startsWith("pr_")).forEach(k=>S.pr[k.slice(3)]=j(k)||[]);
   S.wk=ks.filter(k=>k.startsWith("w_")).map(j).filter(Boolean).sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);
-  AW=j("aw");if(AW&&AW.re>Date.now()){RE=AW.re;RS=Math.ceil((RE-Date.now())/1000)}if(!S.pg.find(p=>p.id==S.act))S.act=S.pg[0].id}
+  AW=j("aw");if(AW&&AW.re>Date.now()){RE=AW.re;RS=Math.ceil((RE-Date.now())/1000)}if(S.pg.length&&!S.pg.find(p=>p.id==S.act))S.act=S.pg[0].id}
  rend()}
 const P=()=>S.pg.find(p=>p.id==S.act)||S.pg[0],pgs=id=>S.pg.find(p=>p.id==id),exb=id=>S.ex.find(x=>x[0]==id)||[id,id,"","",0,8];
 const e1=(w,r)=>r<=1?w:w*(1+r/30),ton=w=>w.ex.reduce((a,e)=>a+e.s.reduce((b,s)=>b+s[0]*s[1],0),0);
@@ -74,7 +70,7 @@ const hd=(n,s,t)=>`<div class="lbl li">[0${n}] ${s}</div><h1>${t}</h1>`;
 const NAV=[["home","01","Главная"],["work","02","Сессия"],["prog","03","Прогресс"],["pgm","04","Программы"],["goal","05","Цели"]];
 const go=r=>{R=r;rend();scrollTo(0,0)};
 function rend(){$("#nv").innerHTML=NAV.map(n=>`<button class="${R==n[0]?"on":""}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join("");
- $("#v").innerHTML={home:vHome,work:vWork,prog:vProg,pgm:vPgm,goal:vGoal,wd:vWd2}[R]();if(R=="home")mount3()}
+ $("#v").innerHTML=!LD?'<div class="mu" style="padding:40px;text-align:center">Загрузка…</div>':!S.pg.length?vOnb():{home:vHome,work:vWork,prog:vProg,pgm:vPgm,goal:vGoal,wd:vWd2}[R]();if(R=="home")mount3()}
 const PRE=[["Коктейль",40],["Скуп порошка",25],["Молоко 450 мл",15],["Яйцо",6],["Творог 200 г",30],["Мясо 200 г",40],["Домашняя еда",30]];
 function vHome(){
  const t=td(),pg=P(),day=pg.days[S.ad%pg.days.length],G=S.goals,pr=S.pr[t]||[],ps=pr.reduce((a,b)=>a+b.g,0),cw=curW();
@@ -156,7 +152,7 @@ function vPgm(){
  ${d.e.map((e,ei)=>`<div class="r sb mu" style="padding:4px 0"><span>${esc(exb(e[0])[1])}</span><span class="r"><input type="number" value="${e[1]}" style="width:50px;padding:5px" onchange="setN('${p.id}',${di},${ei},this.value)"> подх.<button class="x" onclick="mvE('${p.id}',${di},${ei},-1)">↑</button><button class="x" onclick="mvE('${p.id}',${di},${ei},1)">↓</button><button class="x" onclick="delE('${p.id}',${di},${ei})">✕</button></span></div>`).join("")}
  <div class="r" style="margin-top:6px"><select id="s_${p.id}_${di}" style="flex:1">${S.ex.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("")}</select><button onclick="addE('${p.id}',${di})">+</button></div></div>`).join("")}
  <div class="r"><input id="d_${p.id}" placeholder="Новый день" style="flex:1"><button onclick="addDay('${p.id}')">+ ДЕНЬ</button></div></div>`).join("")+
- `<div class="gp"><div class="hd"><span class="lbl">Библиотека упражнений</span></div><div class="g" style="margin-bottom:10px"><input id="xn" placeholder="Название упражнения"><div class="g c2"><select id="xm">${["Грудь","Спина","Ноги","Плечи","Руки","Кор"].map(x=>`<option>${x}</option>`).join("")}</select><select id="xe">${["Штанга","Гантели","Тренажёр","Блок","Свой вес"].map(x=>`<option>${x}</option>`).join("")}</select></div><button class="p" onclick="newEx()">+ ДОБАВИТЬ В БАЗУ</button></div>
+ `<div class="gp"><div class="hd"><span class="lbl">Шаблоны программ</span></div>${TPL.map((t,i)=>`<div class="r sb" style="padding:6px 0"><div><b>${t.n}</b><div class="mu">${t.days.length} дн.</div></div><button onclick="addTpl(${i})">+ ДОБАВИТЬ</button></div>`).join("")}</div><div class="gp"><div class="hd"><span class="lbl">Библиотека упражнений</span></div><div class="g" style="margin-bottom:10px"><input id="xn" placeholder="Название упражнения"><div class="g c2"><select id="xm">${["Грудь","Спина","Ноги","Плечи","Руки","Кор"].map(x=>`<option>${x}</option>`).join("")}</select><select id="xe">${["Штанга","Гантели","Тренажёр","Блок","Свой вес"].map(x=>`<option>${x}</option>`).join("")}</select></div><button class="p" onclick="newEx()">+ ДОБАВИТЬ В БАЗУ</button></div>
  ${S.ex.map(x=>`<div class="r sb mu" style="padding:4px 0"><span>${esc(x[1])} · ${x[2]}</span><button class="x" onclick="delX('${x[0]}')">✕</button></div>`).join("")}</div>`}
 const upd=p=>{savePg(p);rend()};
 function newP(){const n=$("#pn").value.trim();if(!n)return;const p={id:"p"+Date.now(),name:n,days:[{n:"День 1",e:[]}]};S.pg.push(p);upd(p)}
@@ -179,7 +175,7 @@ function vGoal(){
  <div class="gp"><div class="hd"><span class="lbl">Резервная копия</span></div><div class="r" style="margin-bottom:8px"><button class="p" onclick="expD()">ЭКСПОРТ ВСЕГО</button><button onclick="impD()">ИМПОРТ</button><button class="x" onclick="resetD()">СБРОС</button></div><div class="r" style="margin-bottom:8px"><input id="bd" type="date" value="${td()}" style="width:150px"><button onclick="expDay()">ЭКСПОРТ ДНЯ</button></div><textarea id="bk" rows="4" style="width:100%;background:#000a;color:#F5F5F5;border:1px solid #1E1E1E;border-radius:9px;padding:8px;font:11px monospace" placeholder="Экспорт заполнит поле. Для импорта вставь сюда JSON."></textarea></div>`}
 function saveG(){const G=S.goals,g=i=>parseFloat($("#g"+i).value);G.start=g(1)||G.start;G.target=g(2)||G.target;G.date=$("#g3").value||G.date;G.prot=g(4)||G.prot;G.kcal=g(5)||G.kcal;saveCfg();toast("Цели сохранены");rend()}
 function expD(){const t=JSON.stringify(S);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("Скопировано в буфер")}catch(e){toast("Выдели и скопируй текст")}}
-function impD(){try{const o=JSON.parse($("#bk").value);if(o.day){impDay(o);return}if(!o.ex||!o.pg||!o.wk)throw 0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
+function impD(){try{const o=JSON.parse($("#bk").value);if(o.day){impDay(o);return}if(!validAll(o))throw 0;o.bw=o.bw||{};o.pr=o.pr||{};o.act=o.pg.find(p=>p.id==o.act)?o.act:(o.pg[0]?o.pg[0].id:"");o.ad=+o.ad||0;S=o;saveAll();toast("Данные восстановлены");go("home")}catch(e){toast("Не удалось прочитать JSON")}}
 function resetD(){if(!resetD.c){resetD.c=1;toast("Нажми СБРОС ещё раз для подтверждения");setTimeout(()=>resetD.c=0,4000);return}S=seed();AW=null;saveAll();toast("Сброшено");go("home")}
 let WD=null;
 const gw=()=>S.wk.find(x=>x.id==WD);
@@ -206,7 +202,41 @@ function vWd(){const w=S.wk.find(x=>x.id==WD);if(!w)return vHome();
 function mvE(id,di,ei,d){const p=pgs(id),a=p.days[di].e,j=ei+d;if(j<0||j>=a.length)return;[a[ei],a[j]]=[a[j],a[ei]];upd(p)}
 function mvX(i,d){const a=AW.ex,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];saveAw();rend()}
 function expDay(){const d=$("#bd").value||td(),o={day:d,wk:S.wk.filter(w=>w.date==d),pr:{[d]:S.pr[d]||[]},bw:S.bw[d]?{[d]:S.bw[d]}:{}},t=JSON.stringify(o);$("#bk").value=t;$("#bk").select();try{navigator.clipboard.writeText(t);toast("День скопирован")}catch(e){toast("Выдели и скопируй текст")}}
-function impDay(o){(o.wk||[]).forEach(w=>{const i=S.wk.findIndex(x=>x.id==w.id);if(i<0)S.wk.push(w);else S.wk[i]=w;saveW(w)});S.wk.sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);Object.keys(o.pr||{}).forEach(k=>{S.pr[k]=o.pr[k];savePr(k)});Object.keys(o.bw||{}).forEach(k=>{S.bw[k]=o.bw[k];saveBw(k)});toast("День импортирован");go("home")}
+function impDay(o){if(!(o.wk||[]).every(validW)||!validPB(o)){toast("Некорректные данные");return}(o.wk||[]).forEach(w=>{const i=S.wk.findIndex(x=>x.id==w.id);if(i<0)S.wk.push(w);else S.wk[i]=w;saveW(w)});S.wk.sort((a,b)=>a.date+a.id>b.date+b.id?1:-1);Object.keys(o.pr||{}).forEach(k=>{S.pr[k]=o.pr[k];savePr(k)});Object.keys(o.bw||{}).forEach(k=>{S.bw[k]=o.bw[k];saveBw(k)});toast("День импортирован");go("home")}
+const dt=/^\d{4}-\d\d-\d\d$/,okId=x=>typeof x=="string"&&/^[\w-]{1,40}$/.test(x),noTag=x=>typeof x=="string"&&!/[<>"'&]/.test(x);
+const validW=w=>w&&okId(w.id)&&dt.test(w.date)&&Array.isArray(w.ex)&&w.ex.every(e=>okId(e.id)&&Array.isArray(e.s)&&e.s.every(s=>Array.isArray(s)&&isFinite(s[0])&&isFinite(s[1])));
+const validPB=o=>Object.keys(o.bw||{}).every(k=>dt.test(k)&&isFinite(o.bw[k]))&&Object.keys(o.pr||{}).every(k=>dt.test(k)&&Array.isArray(o.pr[k])&&o.pr[k].every(x=>x&&isFinite(x.g)));
+const validAll=o=>o&&Array.isArray(o.ex)&&o.ex.every(x=>Array.isArray(x)&&okId(x[0])&&noTag(x[2])&&noTag(x[3]))&&Array.isArray(o.pg)&&o.pg.every(p=>okId(p.id)&&Array.isArray(p.days)&&p.days.every(d=>Array.isArray(d.e)&&d.e.every(e=>okId(e[0]))))&&Array.isArray(o.wk)&&o.wk.every(validW)&&validPB(o)&&o.goals&&dt.test(o.goals.date||"")&&["start","target","prot","kcal"].every(k=>isFinite(o.goals[k]));
+const TPL=[
+{n:"Full Body ×3",d:"3 дня в неделю, всё тело за тренировку. Для начала и для тех, кто занимается реже.",days:[
+ {n:"День A",e:[["squat",3],["bench",3],["brow",3],["ohp",2],["bbcurl",2]]},
+ {n:"День B",e:[["rdl",3],["incb",3],["vpull",3],["lat",3],["tripd",2]]},
+ {n:"День C",e:[["lpress",3],["hammer",3],["lrow",3],["cabl",3],["hamm",2]]}]},
+{n:"Верх / Низ ×4",d:"4 дня: верх, низ, верх, низ. Каждая группа мышц два раза в неделю.",days:[
+ {n:"Верх A",e:[["bench",4],["brow",4],["ohp",3],["vpull",3],["tripd",3],["bbcurl",3]]},
+ {n:"Низ A",e:[["squat",4],["rdl",3],["lpress",3],["lcurl",3],["calf",4]]},
+ {n:"Верх B",e:[["incb",4],["vpull",4],["lrow",3],["lat",3],["trioh",3],["hamm",3]]},
+ {n:"Низ B",e:[["rdl",4],["lpress",3],["lext",3],["lcurl",3],["calf",4]]}]},
+{n:"Push / Pull / Legs",d:"Жимы, тяги, ноги. 3 дня по кругу или 6 дней, если хватает восстановления.",days:[
+ {n:"Push",e:[["bench",4],["incl_db",3],["ohp",3],["lat",3],["tripd",3],["trioh",3]]},
+ {n:"Pull",e:[["vpull",4],["brow",4],["lrow",3],["rear",3],["bbcurl",3],["hamm",3]]},
+ {n:"Legs",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",4]]}]},
+{n:"Классический сплит ×5",d:"5 дней: грудь, спина, ноги, плечи, руки. Много объёма на одну группу.",days:[
+ {n:"Грудь",e:[["bench",4],["incl_db",3],["hammer",3],["fly",3]]},
+ {n:"Спина",e:[["vpull",4],["brow",4],["lrow",3],["fpull",3]]},
+ {n:"Ноги",e:[["squat",4],["rdl",3],["lpress",3],["lext",3],["lcurl",3],["calf",3]]},
+ {n:"Плечи",e:[["ohpb",4],["lat",4],["rear",3],["cabl",3]]},
+ {n:"Руки",e:[["bbcurl",4],["hamm",3],["tripd",4],["trioh",3]]}]},
+{n:"Сила 5×5",d:"Три базовых упражнения в день, по 5 подходов по 5 повторов. Дни A и B чередуй, 3 раза в неделю.",days:[
+ {n:"День A",e:[["squat",5],["bench",5],["brow",5]]},
+ {n:"День B",e:[["squat",5],["ohpb",5],["dl",1]]}]}];
+function ensureEx(ids){let ch=0;ids.forEach(id=>{if(!S.ex.find(x=>x[0]==id)){const m=EXS.find(x=>x[0]==id);if(m){S.ex.push([m[0],m[1],m[2],m[3],0,m[5]]);ch=1}}});if(ch)saveEx()}
+function addTpl(i){const t=TPL[i],p={id:"p"+Date.now(),name:t.n,days:JSON.parse(JSON.stringify(t.days))},first=!S.pg.length;
+ ensureEx(p.days.flatMap(d=>d.e.map(e=>e[0])));S.pg.push(p);if(first){S.act=p.id;S.ad=0}savePg(p);saveCfg();toast("Программа добавлена");go(R=="pgm"?"pgm":"home")}
+function mkP(n){const p={id:"p"+Date.now(),name:n,days:[{n:"День 1",e:[]}]};S.pg.push(p);S.act=p.id;S.ad=0;savePg(p);saveCfg();go("pgm")}
+function vOnb(){return hd(1,"ДОБРО ПОЖАЛОВАТЬ","Выбери программу")+`<div class="gp"><div class="mu">Начни с готового шаблона или создай свою. Всё можно менять позже.</div></div>`+
+ TPL.map((t,i)=>`<div class="gp"><h3>${t.n}</h3><div class="mu" style="margin:4px 0 8px">${t.d}</div><div class="mu">${t.days.map(d=>esc(d.n)).join(" · ")}</div><button class="p" style="width:100%;margin-top:10px" onclick="addTpl(${i})">ВЫБРАТЬ</button></div>`).join("")+
+ `<div class="gp g"><div class="lbl">Или свою</div><input id="op" placeholder="Название программы"><button class="p" onclick="mkP($('#op').value.trim()||'Моя программа')">СОЗДАТЬ СВОЮ</button><button onclick="mkP('Моя программа')">ПУСТАЯ, ДОБАВЛЮ УПРАЖНЕНИЯ САМ</button></div>`}
 /* 3D-диск: Three.js грузится лениво после интерфейса; при ошибке остаётся SVG */
 const D3={cv:null,st:0,tx:.2,ty:-.4};
 const tload=()=>window.THREE?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
